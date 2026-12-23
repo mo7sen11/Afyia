@@ -1,0 +1,94 @@
+/* Afiya Assistant — frontend chat widget. The AI key is NEVER stored here. */
+(function () {
+  "use strict";
+  const API_URL = "https://afiya-chat-api.afyia.workers.dev/chat";
+  const HISTORY_KEY = "afiya_chat_history_v1", MAX_HISTORY = 12, App = window.App;
+  if (!App) return;
+  const copy = {
+    ar: { title:"مساعد عافية", subtitle:"مساعدك للتوعية الصحية", welcome:"أهلاً بك! أنا مساعد عافية. أقدر أساعدك بمعلومات صحية عامة وإرشادات موثوقة. كيف أقدر أساعدك؟", placeholder:"اكتب سؤالك الصحي هنا...", send:"إرسال", close:"إغلاق المحادثة", clear:"محادثة جديدة", typing:"جاري التفكير والبحث...", error:"حصلت مشكلة أثناء الاتصال. حاول مرة أخرى بعد قليل.", config:"المساعد غير متصل حالياً. يرجى إعداد خدمة المحادثة أولاً.", disclaimer:"معلومات للتوعية فقط وليست تشخيصاً أو بديلاً عن الطبيب. في الطوارئ اتصل بالإسعاف 123.", suggestions:["ما أعراض الجفاف؟","إزاي أقيس ضغط الدم؟","إسعافات الحروق البسيطة","نصائح لمريض السكري"] },
+    en: { title:"Afiya Assistant", subtitle:"Your health awareness companion", welcome:"Hello! I'm Afiya Assistant. I can help with general health information and trusted guidance. How can I help?", placeholder:"Type your health question...", send:"Send", close:"Close chat", clear:"New chat", typing:"Thinking and searching...", error:"Something went wrong. Please try again shortly.", config:"The assistant is not connected yet. Please configure the chat service first.", disclaimer:"For education only—not a diagnosis or a substitute for a clinician. For emergencies in Egypt call 123.", suggestions:["What are signs of dehydration?","How do I measure blood pressure?","First aid for minor burns","Diabetes care tips"] }
+  };
+  let history = [];
+  try { history = JSON.parse(sessionStorage.getItem(HISTORY_KEY) || "[]"); } catch (_) {}
+  if (!Array.isArray(history)) history = [];
+  history = history.filter(m => m && ["user","assistant"].includes(m.role) && typeof m.content === "string").slice(-MAX_HISTORY);
+  const lang = () => App.state && App.state.lang === "en" ? "en" : "ar";
+  const t = key => copy[lang()][key];
+  const esc = s => App.esc(String(s || ""));
+  const save = () => { try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch (_) {} };
+
+  function addMessage(role, content, sources) {
+    const log = document.getElementById("afiya-chat-log"); if (!log) return;
+    const item = document.createElement("div"); item.className = "afiya-chat-message " + role;
+    const bubble = document.createElement("div"); bubble.className = "afiya-chat-bubble"; bubble.textContent = content; item.appendChild(bubble);
+    if (Array.isArray(sources) && sources.length) {
+      const links = document.createElement("div"); links.className = "afiya-chat-sources";
+      const label = document.createElement("strong"); label.textContent = lang() === "ar" ? "المصادر:" : "Sources:"; links.appendChild(label);
+      sources.slice(0,5).forEach(source => {
+        if (!source || typeof source.url !== "string" || !/^https?:\/\//i.test(source.url)) return;
+        const a = document.createElement("a"); a.href = source.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = source.title || source.url; links.appendChild(a);
+      });
+      item.appendChild(links);
+    }
+    log.appendChild(item); log.scrollTop = log.scrollHeight;
+  }
+
+  function showWelcome() {
+    addMessage("assistant", t("welcome"));
+    const log = document.getElementById("afiya-chat-log"), suggestions = document.createElement("div");
+    suggestions.className = "afiya-chat-suggestions";
+    t("suggestions").forEach(text => {
+      const button = document.createElement("button"); button.type = "button"; button.textContent = text;
+      button.addEventListener("click", () => { document.getElementById("afiya-chat-input").value = text; document.getElementById("afiya-chat-form").requestSubmit(); });
+      suggestions.appendChild(button);
+    });
+    log.appendChild(suggestions);
+  }
+
+  function render() {
+    if (document.getElementById("afiya-chat-widget")) return;
+    const root = document.createElement("div"); root.id = "afiya-chat-widget";
+    root.innerHTML = \`
+      <button type="button" class="afiya-chat-launcher" id="afiya-chat-open" aria-label="\${lang()==="ar"?"افتح مساعد عافية":"Open Afiya Assistant"}"><i class="fa-solid fa-comment-medical" aria-hidden="true"></i><span class="afiya-chat-launcher-label">\${lang()==="ar"?"اسأل عافية":"Ask Afiya"}</span></button>
+      <section class="afiya-chat-panel" id="afiya-chat-panel" role="dialog" aria-label="\${t("title")}" aria-modal="false" hidden>
+        <header class="afiya-chat-header"><div class="afiya-chat-avatar"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
+          <div class="afiya-chat-heading"><strong>\${t("title")}</strong><small>\${t("subtitle")}</small></div>
+          <button type="button" class="afiya-chat-icon" id="afiya-chat-clear" aria-label="\${t("clear")}" title="\${t("clear")}"><i class="fa-solid fa-rotate-left"></i></button>
+          <button type="button" class="afiya-chat-icon" id="afiya-chat-close" aria-label="\${t("close")}" title="\${t("close")}"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="afiya-chat-log" id="afiya-chat-log" aria-live="polite"></div>
+        <div class="afiya-chat-disclaimer">\${t("disclaimer")}</div>
+        <form class="afiya-chat-form" id="afiya-chat-form"><textarea id="afiya-chat-input" rows="1" maxlength="1500" placeholder="\${t("placeholder")}" aria-label="\${t("placeholder")}" required></textarea><button type="submit" id="afiya-chat-send" aria-label="\${t("send")}"><i class="fa-solid fa-paper-plane"></i></button></form>
+      </section>\`;
+    document.body.appendChild(root);
+    root.querySelector("#afiya-chat-open").addEventListener("click", () => { root.querySelector("#afiya-chat-panel").hidden = false; root.querySelector("#afiya-chat-open").hidden = true; root.querySelector("#afiya-chat-input").focus(); if (!history.length) showWelcome(); });
+    root.querySelector("#afiya-chat-close").addEventListener("click", () => { root.querySelector("#afiya-chat-panel").hidden = true; root.querySelector("#afiya-chat-open").hidden = false; });
+    root.querySelector("#afiya-chat-clear").addEventListener("click", () => { history=[]; save(); root.querySelector("#afiya-chat-log").innerHTML=""; showWelcome(); });
+    root.querySelector("#afiya-chat-form").addEventListener("submit", submit);
+    if (history.length) history.forEach(m => addMessage(m.role,m.content,m.sources)); 
+    root.querySelector("#afiya-chat-panel").hidden = true;
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    const input=document.getElementById("afiya-chat-input"), send=document.getElementById("afiya-chat-send"), question=input.value.trim();
+    if (!question || send.disabled) return;
+    input.value=""; addMessage("user",question); history.push({role:"user",content:question}); history=history.slice(-MAX_HISTORY); save(); send.disabled=true;
+    const pending=document.createElement("div"); pending.className="afiya-chat-message assistant"; pending.id="afiya-chat-pending";
+    pending.innerHTML=\`<div class="afiya-chat-bubble">\${esc(t("typing"))}<span class="afiya-chat-dots">•••</span></div>\`;
+    document.getElementById("afiya-chat-log").appendChild(pending); pending.scrollIntoView({block:"end"});
+    try {
+      const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history,language:lang()})});
+      const data=await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(data.error || "Request failed");
+      const answer=typeof data.answer==="string"?data.answer:t("error"), sources=Array.isArray(data.sources)?data.sources:[];
+      history.push({role:"assistant",content:answer,sources}); history=history.slice(-MAX_HISTORY); save(); addMessage("assistant",answer,sources);
+    } catch(error) { addMessage("assistant",error.message==="Failed to fetch"?t("config"):t("error")); console.error("Afiya Assistant:",error); }
+    finally { const p=document.getElementById("afiya-chat-pending"); if(p)p.remove(); send.disabled=false; input.focus(); }
+  }
+
+  function init(){ render(); }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+  const originalLangAction=App.actions.lang;
+  App.actions.lang=function(){ originalLangAction.apply(this,arguments); const old=document.getElementById("afiya-chat-widget"); if(old)old.remove(); render(); };
+})();
