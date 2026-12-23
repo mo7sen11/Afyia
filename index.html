@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>عافية | Afiya — التوعية الصحية ورعاية المرضى</title>
+  <meta name="description" content="Afiya | عافية — منصة للتوعية الصحية ورعاية المرضى: مقالات، دليل الأمراض، الإسعافات الأولية، تذكير الأدوية، ومتابعة المؤشرات الصحية. Health awareness & patient care in Arabic and English.">
+  <meta name="theme-color" content="#0e9488">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e9488'/%3E%3Cpath d='M8 34h14l6-14 8 26 6-12h14' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Fonts & icon library (CSS libraries via CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    /* apply saved theme / language before first paint to avoid a flash */
+    (function () {
+      try {
+        var g = function (k) { var v = localStorage.getItem('afiya_' + k); return v ? JSON.parse(v) : null; };
+        var theme = g('theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var lang = g('lang') || ((navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+        var h = document.documentElement;
+        h.dataset.theme = theme; h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطي إلى المحتوى · Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+  <div id="notice" class="notice"></div>
+  <main id="main" tabindex="-1"></main>
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <button id="to-top" class="icon-btn" data-act="top" aria-label="Back to top">↑</button>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:2rem;text-align:center">This site needs JavaScript. / يحتاج هذا الموقع إلى تفعيل JavaScript.</p></noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages-info.js"></script>
+  <script src="js/pages-tools.js"></script>
+  <script>App.boot();</script>
+</body>
+</html>
