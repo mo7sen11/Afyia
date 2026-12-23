@@ -32,12 +32,15 @@ export default {
       const upstream=await fetch("https://api.openai.com/v1/responses",{
         method:"POST",
         headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},
-        body:JSON.stringify({model:"gpt-4.1-mini",tools:[{type:"web_search"}],instructions:SYSTEM_PROMPT,input:messages,max_output_tokens:900})
+        body:JSON.stringify({model:"gpt-6.3-astra",tools:[{type:"web_search"}],instructions:SYSTEM_PROMPT,input:messages,max_output_tokens:900})
       });
       const result=await upstream.json();
       if(!upstream.ok){console.error("OpenAI API error",result);return Response.json({error:"AI provider request failed."},{status:502,headers:cors});}
-      const answer=typeof result.output_text==="string"?result.output_text:"", sources=[];
-      for(const item of(result.output||[]))if(item.type==="message"&&Array.isArray(item.content))for(const part of item.content||[])for(const a of part.annotations||[])if(a.type==="url_citation"&&a.url)sources.push({title:a.title||a.url,url:a.url});
+      let answer=typeof result.output_text==="string"?result.output_text:""; const sources=[];
+      for(const item of(result.output||[]))if(item.type==="message"&&Array.isArray(item.content))for(const part of item.content||[]){
+        if((part.type==="output_text"||part.type==="text")&&typeof part.text==="string")answer+=part.text;
+        for(const a of part.annotations||[])if(a.type==="url_citation"&&a.url)sources.push({title:a.title||a.url,url:a.url});
+      }
       const unique=[...new Map(sources.map(s=>[s.url,s])).values()].slice(0,5);
       if(!answer)return Response.json({error:"The AI returned an empty response."},{status:502,headers:cors});
       return Response.json({answer,sources:unique},{headers:{...cors,"Cache-Control":"no-store"}});
