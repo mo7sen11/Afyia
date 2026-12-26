@@ -20,7 +20,10 @@
   function addMessage(role, content, sources) {
     const log = document.getElementById("afiya-chat-log"); if (!log) return;
     const item = document.createElement("div"); item.className = "afiya-chat-message " + role;
-    const bubble = document.createElement("div"); bubble.className = "afiya-chat-bubble"; bubble.textContent = content; item.appendChild(bubble);
+    const bubble = document.createElement("div"); bubble.className = "afiya-chat-bubble";
+    bubble.dir = "auto";
+    bubble.textContent = content;
+    item.appendChild(bubble);
     if (Array.isArray(sources) && sources.length) {
       const links = document.createElement("div"); links.className = "afiya-chat-sources";
       const label = document.createElement("strong"); label.textContent = lang() === "ar" ? "المصادر:" : "Sources:"; links.appendChild(label);
@@ -30,7 +33,14 @@
       });
       item.appendChild(links);
     }
-    log.appendChild(item); log.scrollTop = log.scrollHeight;
+    log.appendChild(item);
+    requestAnimationFrame(() => {
+      if (role === "assistant") {
+        log.scrollTop = Math.max(0, item.offsetTop - log.offsetTop - 12);
+      } else {
+        log.scrollTop = log.scrollHeight;
+      }
+    });
   }
 
   function showWelcome() {
@@ -50,7 +60,7 @@
     const root = document.createElement("div"); root.id = "afiya-chat-widget";
     root.innerHTML = `
       <button type="button" class="afiya-chat-launcher" id="afiya-chat-open" aria-label="${lang()==="ar"?"افتح مساعد عافية":"Open Afiya Assistant"}"><i class="fa-solid fa-comment-medical" aria-hidden="true"></i><span class="afiya-chat-launcher-label">${lang()==="ar"?"اسأل عافية":"Ask Afiya"}</span></button>
-      <section class="afiya-chat-panel" id="afiya-chat-panel" role="dialog" aria-label="${t("title")}" aria-modal="false" hidden>
+      <section class="afiya-chat-panel" id="afiya-chat-panel" dir="${lang()==="ar"?"rtl":"ltr"}" role="dialog" aria-label="${t("title")}" aria-modal="false" hidden>
         <header class="afiya-chat-header"><div class="afiya-chat-avatar"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
           <div class="afiya-chat-heading"><strong>${t("title")}</strong><small>${t("subtitle")}</small></div>
           <button type="button" class="afiya-chat-icon" id="afiya-chat-clear" aria-label="${t("clear")}" title="${t("clear")}"><i class="fa-solid fa-rotate-left"></i></button>
@@ -58,7 +68,7 @@
         </header>
         <div class="afiya-chat-log" id="afiya-chat-log" aria-live="polite"></div>
         <div class="afiya-chat-disclaimer">${t("disclaimer")}</div>
-        <form class="afiya-chat-form" id="afiya-chat-form"><textarea id="afiya-chat-input" rows="1" maxlength="1500" placeholder="${t("placeholder")}" aria-label="${t("placeholder")}" required></textarea><button type="submit" id="afiya-chat-send" aria-label="${t("send")}"><i class="fa-solid fa-paper-plane"></i></button></form>
+        <form class="afiya-chat-form" id="afiya-chat-form"><textarea id="afiya-chat-input" dir="auto" rows="1" maxlength="1500" placeholder="${t("placeholder")}" aria-label="${t("placeholder")}" required></textarea><button type="submit" id="afiya-chat-send" aria-label="${t("send")}"><i class="fa-solid fa-paper-plane"></i></button></form>
       </section>`;
     document.body.appendChild(root);
     root.querySelector("#afiya-chat-open").addEventListener("click", () => { root.querySelector("#afiya-chat-panel").hidden = false; root.querySelector("#afiya-chat-open").hidden = true; root.querySelector("#afiya-chat-input").focus(); if (!history.length) showWelcome(); });
