@@ -75,12 +75,12 @@
 
   /* ---------- shell ---------- */
   const NAV = [
-    { id: "home" }, { id: "library" }, { id: "diseases" }, { id: "firstaid" }, { id: "elderly" },
+    { id: "home" }, { id: "library" }, { id: "diseases" }, { id: "firstaid" }, { id: "mental" }, { id: "elderly" },
     { group: "tools", icon: "fa-toolbox", items: ["meds", "tracker", "reports", "ask", "profile"] },
     { id: "about" }, { id: "contact" }
   ];
   const ICONS = {
-    home: "fa-house", library: "fa-book-medical", diseases: "fa-stethoscope", firstaid: "fa-kit-medical", elderly: "fa-person-cane",
+    home: "fa-house", library: "fa-book-medical", diseases: "fa-stethoscope", firstaid: "fa-kit-medical", mental: "fa-brain", elderly: "fa-person-cane",
     meds: "fa-pills", tracker: "fa-chart-line", reports: "fa-file-medical", ask: "fa-user-nurse", profile: "fa-id-card", about: "fa-circle-info", contact: "fa-envelope"
   };
   App.ICONS = ICONS;
