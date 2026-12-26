@@ -17,12 +17,73 @@
   const esc = s => App.esc(String(s || ""));
   const save = () => { try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch (_) {} };
 
+  // Safely render common Markdown returned by the language model.
+  function renderMarkdown(markdown) {
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    }[ch]));
+    function inline(value) {
+      let s = escapeHtml(value);
+      s = s.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+      s = s.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
+      s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
+      return s;
+    }
+    const lines = String(markdown || "").replace(/\r\n?/g, "\n").split("\n");
+    const out = [];
+    let i = 0;
+    const isTableDivider = line => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+    const cells = line => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(x => x.trim());
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      if (i + 1 < lines.length && line.includes("|") && isTableDivider(lines[i + 1])) {
+        const headers = cells(line); i += 2; const rows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) { rows.push(cells(lines[i])); i++; }
+        out.push('<div class="afiya-chat-table-wrap"><table class="afiya-chat-table"><thead><tr>' +
+          headers.map(c => "<th>" + inline(c) + "</th>").join("") + "</tr></thead><tbody>" +
+          rows.map(row => "<tr>" + headers.map((_, n) => "<td>" + inline(row[n] || "") + "</td>").join("") + "</tr>").join("") +
+          "</tbody></table></div>");
+        continue;
+      }
+      const heading = line.match(/^\s{0,3}(#{1,4})\s+(.+)$/);
+      if (heading) { const level = Math.min(heading[1].length + 1, 5); out.push("<h" + level + ">" + inline(heading[2]) + "</h" + level + ">"); i++; continue; }
+      if (/^\s{0,3}([-*_]\s*){3,}$/.test(line)) { out.push("<hr>"); i++; continue; }
+      if (/^\s*>\s?/.test(line)) {
+        const quote = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) quote.push(inline(lines[i++].replace(/^\s*>\s?/, "")));
+        out.push("<blockquote>" + quote.join("<br>") + "</blockquote>"); continue;
+      }
+      if (/^\s*[-*+]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) items.push("<li>" + inline(lines[i++].replace(/^\s*[-*+]\s+/, "")) + "</li>");
+        out.push("<ul>" + items.join("") + "</ul>"); continue;
+      }
+      if (/^\s*\d+[.)]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) items.push("<li>" + inline(lines[i++].replace(/^\s*\d+[.)]\s+/, "")) + "</li>");
+        out.push("<ol>" + items.join("") + "</ol>"); continue;
+      }
+      const paragraph = [inline(line.trim())]; i++;
+      while (i < lines.length && lines[i].trim() &&
+        !/^\s{0,3}#{1,4}\s+/.test(lines[i]) && !/^\s*[-*+]\s+/.test(lines[i]) &&
+        !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^\s*>\s?/.test(lines[i]) &&
+        !/^\s{0,3}([-*_]\s*){3,}$/.test(lines[i]) &&
+        !(i + 1 < lines.length && lines[i].includes("|") && isTableDivider(lines[i + 1]))) {
+        paragraph.push(inline(lines[i].trim())); i++;
+      }
+      out.push("<p>" + paragraph.join("<br>") + "</p>");
+    }
+    return out.join("");
+  }
+
   function addMessage(role, content, sources) {
     const log = document.getElementById("afiya-chat-log"); if (!log) return;
     const item = document.createElement("div"); item.className = "afiya-chat-message " + role;
     const bubble = document.createElement("div"); bubble.className = "afiya-chat-bubble";
     bubble.dir = "auto";
-    bubble.textContent = content;
+    bubble.innerHTML = role === "assistant" ? renderMarkdown(content) : esc(content).replace(/\n/g, "<br>");
     item.appendChild(bubble);
     if (Array.isArray(sources) && sources.length) {
       const links = document.createElement("div"); links.className = "afiya-chat-sources";
