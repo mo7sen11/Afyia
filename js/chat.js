@@ -78,12 +78,23 @@
     return out.join("");
   }
 
+  function getTextDirection(value) {
+    const text = String(value || "");
+    const arabic = (text.match(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/g) || []).length;
+    const latin = (text.match(/[A-Za-z]/g) || []).length;
+    return arabic > latin ? "rtl" : "ltr";
+  }
+
   function addMessage(role, content, sources) {
     const log = document.getElementById("afiya-chat-log"); if (!log) return;
     const item = document.createElement("div"); item.className = "afiya-chat-message " + role;
     const bubble = document.createElement("div"); bubble.className = "afiya-chat-bubble";
-    bubble.dir = "auto";
+    bubble.dir = getTextDirection(content);
     bubble.innerHTML = role === "assistant" ? renderMarkdown(content) : esc(content).replace(/\n/g, "<br>");
+    // Keep mixed-language paragraphs, list items, and table cells readable independently.
+    bubble.querySelectorAll("p, li, th, td, blockquote, h2, h3, h4, h5").forEach(node => {
+      node.dir = getTextDirection(node.textContent || "");
+    });
     item.appendChild(bubble);
     if (Array.isArray(sources) && sources.length) {
       const links = document.createElement("div"); links.className = "afiya-chat-sources";
