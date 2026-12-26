@@ -337,3 +337,23 @@ details.card > summary { display: flex; align-items: center; gap: 1rem; padding:
 .afiya-chat-bubble[dir="ltr"] { direction: ltr; }
 .afiya-chat-form textarea { direction: auto; text-align: start; unicode-bidi: plaintext; }
 @media (max-width: 520px) { .afiya-chat-panel { width: 100%; height: min(86dvh, 760px); } }
+
+/* ---------- Afiya chatbot Markdown response formatting ---------- */
+.afiya-chat-message.assistant .afiya-chat-bubble { white-space: normal; text-align: start; }
+.afiya-chat-bubble p { margin: 0 0 .65rem; }
+.afiya-chat-bubble p:last-child { margin-bottom: 0; }
+.afiya-chat-bubble h2, .afiya-chat-bubble h3, .afiya-chat-bubble h4, .afiya-chat-bubble h5 {
+  margin: .8rem 0 .35rem; color: var(--primary-d, #0b7a70); line-height: 1.4;
+}
+.afiya-chat-bubble h3 { font-size: 1rem; }
+.afiya-chat-bubble h4, .afiya-chat-bubble h5 { font-size: .94rem; }
+.afiya-chat-bubble ul, .afiya-chat-bubble ol { margin: .35rem 0 .75rem; padding-inline-start: 1.35rem; }
+.afiya-chat-bubble li { margin: .2rem 0; }
+.afiya-chat-bubble strong { font-weight: 800; }
+.afiya-chat-bubble code { padding: .08rem .3rem; border-radius: 5px; background: var(--surface-2, #ecf5f4); font-family: ui-monospace, monospace; font-size: .88em; }
+.afiya-chat-bubble blockquote { margin: .5rem 0; padding: .45rem .75rem; border-inline-start: 3px solid var(--primary, #0e9488); background: var(--surface-2, #ecf5f4); border-radius: 8px; }
+.afiya-chat-bubble hr { border: 0; border-top: 1px solid var(--border, #d7e6e4); margin: .7rem 0; }
+.afiya-chat-table-wrap { max-width: 100%; overflow-x: auto; margin: .55rem 0 .8rem; border: 1px solid var(--border, #d7e6e4); border-radius: 9px; }
+.afiya-chat-table { width: 100%; min-width: 390px; border-collapse: collapse; font-size: .78rem; line-height: 1.5; }
+.afiya-chat-table th, .afiya-chat-table td { padding: .45rem .5rem; border: 1px solid var(--border, #d7e6e4); text-align: start; vertical-align: top; white-space: normal; }
+.afiya-chat-table th { background: var(--surface-2, #ecf5f4); color: var(--text, #173b38); font-weight: 800; }
