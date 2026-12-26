@@ -381,14 +381,14 @@
     title: () => t("nav_ask"),
     render() {
       return `${App.pageHead("fa-user-nurse", "nav_ask", "ask_sub")}
-      <section class="section"><div class="container two-col top">
+      <section class="section"><div class="container ask-container">
         <div class="stack">
           <div class="callout danger">${ico("fa-phone-volume")}<p>${t("ask_urgent")}</p></div>
           <form class="card form" data-form="ask" id="ask-form">
             <h2>${t("ask_form")}</h2>
             ${sheetOn() ? "" : `<div class="callout warn">${ico("fa-plug-circle-exclamation")}<p>${t("ask_not_connected")}</p></div>`}
             <div id="ask-person"></div>
-            <label>${t("ask_topic")}<select name="topic">${["wound", "bp", "diabetes", "home", "meds", "elderly", "other"].map((k) => `<option value="${k}">${t("topic_" + k)}</option>`).join("")}</select></label>
+            <label>${t("ask_topic")}<select name="topic">${["mental", "wound", "bp", "diabetes", "home", "meds", "elderly", "other"].map((k) => `<option value="${k}">${t("topic_" + k)}</option>`).join("")}</select></label>
             <label>${t("ask_q")}<textarea name="question" rows="5" required minlength="15" maxlength="1500" placeholder="${t("ask_q_ph")}"></textarea></label>
             <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="check"><input type="checkbox" name="ack" required><span>${t("ask_ack")}</span></label>
