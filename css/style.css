@@ -447,3 +447,6 @@ details.card > summary { display: flex; align-items: center; gap: 1rem; padding:
   .afiya-chat-table { min-width: 340px; }
 }
 
+
+/* Centered Ask a Nurse form and question history */
+.ask-container { width: min(100% - 2rem, 820px); margin-inline: auto; }
