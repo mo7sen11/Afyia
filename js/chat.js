@@ -48,18 +48,18 @@
   function render() {
     if (document.getElementById("afiya-chat-widget")) return;
     const root = document.createElement("div"); root.id = "afiya-chat-widget";
-    root.innerHTML = \`
-      <button type="button" class="afiya-chat-launcher" id="afiya-chat-open" aria-label="\${lang()==="ar"?"افتح مساعد عافية":"Open Afiya Assistant"}"><i class="fa-solid fa-comment-medical" aria-hidden="true"></i><span class="afiya-chat-launcher-label">\${lang()==="ar"?"اسأل عافية":"Ask Afiya"}</span></button>
-      <section class="afiya-chat-panel" id="afiya-chat-panel" role="dialog" aria-label="\${t("title")}" aria-modal="false" hidden>
+    root.innerHTML = `
+      <button type="button" class="afiya-chat-launcher" id="afiya-chat-open" aria-label="${lang()==="ar"?"افتح مساعد عافية":"Open Afiya Assistant"}"><i class="fa-solid fa-comment-medical" aria-hidden="true"></i><span class="afiya-chat-launcher-label">${lang()==="ar"?"اسأل عافية":"Ask Afiya"}</span></button>
+      <section class="afiya-chat-panel" id="afiya-chat-panel" role="dialog" aria-label="${t("title")}" aria-modal="false" hidden>
         <header class="afiya-chat-header"><div class="afiya-chat-avatar"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
-          <div class="afiya-chat-heading"><strong>\${t("title")}</strong><small>\${t("subtitle")}</small></div>
-          <button type="button" class="afiya-chat-icon" id="afiya-chat-clear" aria-label="\${t("clear")}" title="\${t("clear")}"><i class="fa-solid fa-rotate-left"></i></button>
-          <button type="button" class="afiya-chat-icon" id="afiya-chat-close" aria-label="\${t("close")}" title="\${t("close")}"><i class="fa-solid fa-xmark"></i></button>
+          <div class="afiya-chat-heading"><strong>${t("title")}</strong><small>${t("subtitle")}</small></div>
+          <button type="button" class="afiya-chat-icon" id="afiya-chat-clear" aria-label="${t("clear")}" title="${t("clear")}"><i class="fa-solid fa-rotate-left"></i></button>
+          <button type="button" class="afiya-chat-icon" id="afiya-chat-close" aria-label="${t("close")}" title="${t("close")}"><i class="fa-solid fa-xmark"></i></button>
         </header>
         <div class="afiya-chat-log" id="afiya-chat-log" aria-live="polite"></div>
-        <div class="afiya-chat-disclaimer">\${t("disclaimer")}</div>
-        <form class="afiya-chat-form" id="afiya-chat-form"><textarea id="afiya-chat-input" rows="1" maxlength="1500" placeholder="\${t("placeholder")}" aria-label="\${t("placeholder")}" required></textarea><button type="submit" id="afiya-chat-send" aria-label="\${t("send")}"><i class="fa-solid fa-paper-plane"></i></button></form>
-      </section>\`;
+        <div class="afiya-chat-disclaimer">${t("disclaimer")}</div>
+        <form class="afiya-chat-form" id="afiya-chat-form"><textarea id="afiya-chat-input" rows="1" maxlength="1500" placeholder="${t("placeholder")}" aria-label="${t("placeholder")}" required></textarea><button type="submit" id="afiya-chat-send" aria-label="${t("send")}"><i class="fa-solid fa-paper-plane"></i></button></form>
+      </section>`;
     document.body.appendChild(root);
     root.querySelector("#afiya-chat-open").addEventListener("click", () => { root.querySelector("#afiya-chat-panel").hidden = false; root.querySelector("#afiya-chat-open").hidden = true; root.querySelector("#afiya-chat-input").focus(); if (!history.length) showWelcome(); });
     root.querySelector("#afiya-chat-close").addEventListener("click", () => { root.querySelector("#afiya-chat-panel").hidden = true; root.querySelector("#afiya-chat-open").hidden = false; });
@@ -75,7 +75,7 @@
     if (!question || send.disabled) return;
     input.value=""; addMessage("user",question); history.push({role:"user",content:question}); history=history.slice(-MAX_HISTORY); save(); send.disabled=true;
     const pending=document.createElement("div"); pending.className="afiya-chat-message assistant"; pending.id="afiya-chat-pending";
-    pending.innerHTML=\`<div class="afiya-chat-bubble">\${esc(t("typing"))}<span class="afiya-chat-dots">•••</span></div>\`;
+    pending.innerHTML=`<div class="afiya-chat-bubble">${esc(t("typing"))}<span class="afiya-chat-dots">•••</span></div>`;
     document.getElementById("afiya-chat-log").appendChild(pending); pending.scrollIntoView({block:"end"});
     try {
       const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history,language:lang()})});
