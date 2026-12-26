@@ -1478,6 +1478,128 @@ window.FIRSTAID = [
     }
   },
 
+
+  {
+    id: "severe-anxiety-support",
+    icon: "fa-cloud",
+    urgent: false,
+    title: { ar: "التعامل مع القلق الشديد والتوتر الحاد", en: "Responding to Severe Anxiety and Acute Stress" },
+    when: { ar: "خوف أو توتر شديد، بكاء، ارتجاف، صعوبة في التركيز أو شعور بالانهاك بعد ضغط نفسي.", en: "Intense fear or stress, crying, trembling, difficulty concentrating or feeling overwhelmed after a stressful event." },
+    steps: {
+      ar: ["تأكد أولًا من عدم وجود خطر جسدي أو أعراض طبية طارئة.","اقترب بهدوء وعرّف نفسك، واسأل الشخص إن كان يريد وجودك بجانبه.","قلل الضوضاء والزحام وساعده على الجلوس في مكان آمن وهادئ.","استمع دون مقاطعة أو إصدار أحكام، ولا تطلب منه حل كل شيء فورًا.","اعرض عليه شرب قليل من الماء إذا كان واعيًا وقادرًا على البلع.","ساعده في اختيار خطوة بسيطة الآن، مثل الاتصال بشخص يثق به.","شجعه على التواصل مع مختص إذا استمرت الأعراض أو عطلت حياته."],
+      en: ["First check for physical danger or urgent medical symptoms.","Approach calmly, introduce yourself and ask whether they would like you to stay.","Reduce noise and crowding and help them sit somewhere safe and quiet.","Listen without interrupting or judging; do not expect them to solve everything immediately.","Offer a little water if they are fully alert and able to swallow.","Help them choose one small next step, such as contacting someone they trust.","Encourage professional support if symptoms persist or disrupt daily life."]
+    },
+    dont: {
+      ar: ["لا تقل له إن الأمر تافه أو إنه يبالغ.","لا تجبره على الحديث أو ممارسة تمارين التنفس.","لا تفترض أن ألم الصدر أو ضيق التنفس الشديد مجرد قلق."],
+      en: ["Do not tell them it is trivial or that they are overreacting.","Do not force them to talk or perform breathing exercises.","Never assume chest pain or severe breathlessness is only anxiety."]
+    }
+  },
+  {
+    id: "psychosis-first-response",
+    icon: "fa-brain",
+    urgent: true,
+    title: { ar: "التعامل مع الهلاوس أو نوبة ذهانية", en: "First Response to Hallucinations or a Psychotic Episode" },
+    when: { ar: "سماع أصوات أو رؤية أشياء لا يلاحظها الآخرون، ارتباك شديد، أو اعتقادات مخيفة تؤثر في شعور الشخص بالأمان.", en: "Hearing or seeing things others do not, severe confusion, or frightening beliefs that affect the person's sense of safety." },
+    steps: {
+      ar: ["حافظ على هدوئك وتأكد من وجود مساحة آمنة لك وللشخص.","تحدث بجمل قصيرة وبصوت هادئ، وقل له إنك تلاحظ أنه خائف أو متضايق.","اعترف بمشاعره دون تأكيد الهلاوس أو الدخول في جدال حولها.","قلل الأصوات والأشخاص والمثيرات، واترك له مساحة شخصية.","اسأله عما قد يجعله يشعر بأمان أكبر، واستعن بشخص موثوق إذا كان ذلك مناسبًا.","اطلب تقييمًا طبيًا عاجلًا، خاصة إذا كانت هذه أول مرة أو بدأت الأعراض فجأة.","اتصل بالإسعاف 123 فورًا عند خطر إيذاء النفس أو الآخرين، أو ارتباك مفاجئ شديد أو عدم القدرة على البقاء آمنًا."],
+      en: ["Stay calm and make sure there is safe space for both of you.","Use a quiet voice and short sentences; acknowledge that the person seems frightened or distressed.","Validate their feelings without confirming hallucinations or arguing about them.","Reduce noise, crowds and stimulation, and respect personal space.","Ask what might help them feel safer; involve a trusted person if appropriate.","Arrange urgent medical assessment, especially for a first or sudden episode.","Call Egypt ambulance 123 immediately if there is risk of harm, severe sudden confusion or inability to stay safe."]
+    },
+    dont: {
+      ar: ["لا تسخر أو تتحدى أو تحاول إثبات أن ما يراه أو يسمعه غير حقيقي.","لا تلمسه فجأة أو تحاصره أو تمنعه من الحركة بالقوة.","لا تتركه يقود السيارة أو يقترب من أماكن خطرة إذا كان مشوشًا.","لا تعطِه أدوية أو مهدئات غير موصوفة."],
+      en: ["Do not ridicule, challenge or try to prove that what they perceive is unreal.","Do not touch suddenly, corner or physically restrain them.","Do not let them drive or approach hazards while confused.","Do not give unprescribed medicines or sedatives."]
+    }
+  },
+  {
+    id: "manic-episode-support",
+    icon: "fa-bolt",
+    urgent: true,
+    title: { ar: "التعامل مع نوبة هوس أو نشاط واندفاع غير معتاد", en: "Responding to a Manic Episode or Unusual High Energy" },
+    when: { ar: "نشاط أو طاقة مرتفعة بشكل غير معتاد، قلة شديدة في الحاجة للنوم، كلام سريع أو اندفاع ومخاطرة أو إنفاق غير مألوف.", en: "Unusually high energy, very little need for sleep, rapid speech, impulsive behaviour, risk-taking or unusual spending." },
+    steps: {
+      ar: ["تحدث بهدوء وبطريقة بسيطة، وتجنب المواجهة أو النقاش الحاد.","قلل الضوضاء والزحام والمحفزات وساعد على توفير مكان هادئ.","شجع الشخص على تأجيل القرارات الكبيرة والإنفاق والقيادة والسلوكيات الخطرة.","تواصل مع الطبيب المعالج أو خدمة الصحة النفسية في أقرب وقت.","اطلب مساعدة شخص موثوق لمساندته، مع احترام كرامته وخصوصيته.","اطلب الطوارئ فورًا إذا أصبح السلوك خطرًا، أو ظهرت هلاوس، أو تعذر عليه الاعتناء بنفسه أو الحفاظ على سلامته."],
+      en: ["Speak calmly and simply; avoid confrontation or heated arguments.","Reduce noise, crowds and stimulation and offer a quiet environment.","Encourage postponing major decisions, spending, driving and risky activities.","Contact the person's treating clinician or mental-health service promptly.","Involve a trusted support person while respecting dignity and privacy.","Seek emergency care if behaviour becomes dangerous, hallucinations occur, or the person cannot care for themselves or stay safe."]
+    },
+    dont: {
+      ar: ["لا تسخر من أفكاره أو تدخل في جدال لإثبات خطئه.","لا تشجعه على قرارات مالية أو تغييرات كبيرة أثناء النوبة.","لا توقف أدويته أو تغيّر جرعتها دون الطبيب."],
+      en: ["Do not ridicule their ideas or argue to prove them wrong.","Do not encourage financial decisions or major life changes during an episode.","Do not stop or change prescribed medicines without the clinician."]
+    }
+  },
+  {
+    id: "trauma-support",
+    icon: "fa-shield-heart",
+    urgent: false,
+    title: { ar: "الدعم النفسي الأولي بعد حادث أو تجربة صادمة", en: "Psychological First Aid After a Traumatic Event" },
+    when: { ar: "خوف أو ارتباك أو بكاء أو صمت أو رجفة بعد حادث أو اعتداء أو فقد أو تجربة مخيفة.", en: "Fear, confusion, crying, silence or trembling after an accident, assault, loss or frightening event." },
+    steps: {
+      ar: ["تأكد من السلامة الجسدية واطلب الإسعاف للإصابات أو الخطر الطبي.","عرّف نفسك واسأل الشخص عما يحتاجه الآن بدل افتراض احتياجاته.","استمع باهتمام دون الضغط عليه لسرد تفاصيل ما حدث.","ساعده في الوصول إلى مكان آمن وماء أو احتياجات أساسية إذا أمكن.","ساعده على التواصل مع شخص يثق به أو خدمات الدعم المتاحة.","اشرح له الخطوات التالية ببساطة، واسمح له باتخاذ القرارات قدر الإمكان.","شجعه على طلب دعم متخصص إذا استمرت الأعراض أو ازدادت."],
+      en: ["Check physical safety and seek emergency care for injuries or medical danger.","Introduce yourself and ask what the person needs now rather than making assumptions.","Listen attentively without pressuring them to describe what happened.","Help them reach a safe place and access water or basic needs if possible.","Help them contact someone they trust or available support services.","Explain next steps simply and allow them to make choices wherever possible.","Encourage specialist support if symptoms persist or worsen."]
+    },
+    dont: {
+      ar: ["لا تجبره على إعادة رواية الحدث أو مواجهة ما يخيفه.","لا تقل له إن عليه أن ينسى أو يتجاوز الأمر بسرعة.","لا تلم الضحية أو تشكك في تجربته."],
+      en: ["Do not force them to retell the event or confront what frightens them.","Do not tell them to forget it or get over it quickly.","Do not blame the survivor or question their experience."]
+    }
+  },
+  {
+    id: "dissociation-support",
+    icon: "fa-person-circle-question",
+    urgent: false,
+    title: { ar: "مساعدة شخص يشعر بالانفصال أو عدم الواقعية", en: "Helping Someone Experiencing Dissociation" },
+    when: { ar: "شعور الشخص بأنه منفصل عن نفسه أو محيطه، أو أن المكان غير حقيقي، أو صعوبة في التركيز بعد ضغط أو صدمة.", en: "A person feels detached from themselves or their surroundings, that things are unreal, or has difficulty focusing after stress or trauma." },
+    steps: {
+      ar: ["تأكد من سلامة المكان وابقَ قريبًا إذا كان وجودك مريحًا له.","تحدث ببطء وعرّف نفسك وذكّره بلطف بالمكان والوقت إذا تقبل ذلك.","اعرض عليه تمرين تأريض بسيطًا: وصف ما يراه أو لمس سطح آمن أو سماع الأصوات المحيطة.","اسأله قبل لمسِه أو تحريكه، واحترم رغبته في المساحة الشخصية.","ساعده على الجلوس وتجنب القيادة أو التعامل مع آلات حتى يستعيد تركيزه.","اطلب تقييمًا طبيًا إذا كانت هذه أول مرة أو تكررت الحالة أو صاحبها فقدان ذاكرة أو إصابة."],
+      en: ["Check that the environment is safe and stay nearby if your presence is welcome.","Speak slowly, introduce yourself and gently orient them to the place and time if they find it helpful.","Offer simple grounding: describe what they see, touch a safe surface or notice nearby sounds.","Ask before touching or moving them and respect their personal space.","Help them sit down and avoid driving or operating machinery until fully focused.","Seek medical assessment for a first episode, repeated episodes, memory loss or injury."]
+    },
+    dont: {
+      ar: ["لا تهز الشخص أو تصرخ عليه لإعادته إلى الواقع.","لا تجبره على إغماض عينيه أو استرجاع ذكريات مؤلمة.","لا تفترض أن الارتباك المفاجئ نفسي؛ فقد يكون له سبب طبي طارئ."],
+      en: ["Do not shake or shout at the person to bring them back.","Do not force them to close their eyes or recall painful memories.","Do not assume sudden confusion is psychological; it may have an urgent medical cause."]
+    }
+  },
+  {
+    id: "suicidal-disclosure-support",
+    icon: "fa-life-ring",
+    urgent: true,
+    title: { ar: "ماذا تفعل إذا أخبرك شخص أنه يفكر في الانتحار؟", en: "What to Do When Someone Says They Are Thinking About Suicide" },
+    when: { ar: "شخص يتحدث عن الرغبة في الموت أو إيذاء نفسه، أو يقول إنه لا يرى سببًا للاستمرار.", en: "Someone talks about wanting to die or hurt themselves, or says they see no reason to continue." },
+    steps: {
+      ar: ["خذ كلامه بجدية، واستمع دون لوم أو صدمة أو أحكام.","اسأله بهدوء وبشكل مباشر هل يفكر في إيذاء نفسه الآن أو لديه خطة؛ السؤال المباشر لا يزرع الفكرة.","إذا كان هناك خطر وشيك أو خطة أو وسيلة متاحة، اتصل بالإسعاف 123 أو توجّه للطوارئ فورًا.","لا تتركه وحده إذا كان ذلك آمنًا، واطلب دعم شخص موثوق.","أبعد الأدوية أو الأدوات الخطرة فقط إذا أمكن ذلك بأمان، ولا تعرض نفسك للخطر.","ابقَ على تواصل معه حتى تتسلم جهة طبية أو شخص مسؤول موثوق الموقف."],
+      en: ["Take the disclosure seriously and listen without blame, shock or judgement.","Calmly ask directly whether they are thinking of harming themselves now or have a plan; asking does not plant the idea.","If danger is imminent, there is a plan or means are available, call Egypt ambulance 123 or go to an emergency department now.","Do not leave them alone if it is safe to stay, and involve a trusted support person.","Move medicines or dangerous items away only if this can be done safely; do not put yourself at risk.","Stay connected until a medical team or responsible trusted person takes over."]
+    },
+    dont: {
+      ar: ["لا تعده بكتمان الأمر إذا كانت حياته في خطر.","لا تقلل من كلامه أو تتحداه أو تشعره بالذنب.","لا تعتمد على وعد منه بأنه لن يؤذي نفسه بدل طلب المساعدة.","لا تؤخر الطوارئ انتظارًا لرد عبر الإنترنت."],
+      en: ["Do not promise secrecy when their life may be at risk.","Do not minimise, challenge or shame them.","Do not rely on a promise not to self-harm instead of getting help.","Do not delay emergency care while waiting for an online reply."]
+    }
+  },
+  {
+    id: "self-harm-injury-support",
+    icon: "fa-bandage",
+    urgent: true,
+    title: { ar: "الإسعاف الأولي عند وجود إصابة بسبب إيذاء النفس", en: "First Aid for an Injury Caused by Self-Harm" },
+    when: { ar: "وجود جرح أو نزيف أو حرق أو تناول مادة أو دواء بقصد إيذاء النفس، سواء بدت الإصابة بسيطة أم لا.", en: "A cut, bleeding, burn or ingestion of a substance or medicine intended to cause self-harm, even if the injury appears minor." },
+    steps: {
+      ar: ["تعامل مع الإصابة كحالة طبية؛ اتصل بالإسعاف 123 فورًا عند نزيف شديد أو حرق خطير أو تناول دواء/مادة أو فقدان وعي.","أمّن المكان واطلب مساعدة شخص آخر، ولا تترك المصاب وحده إذا كان ذلك آمنًا.","في النزيف الخارجي اضغط مباشرة بشاش أو قماش نظيف، ولا تزل جسمًا مغروسًا.","إذا حدث تناول دواء أو مادة، احتفظ بالعبوة أو اسم المادة لإبلاغ فريق الطوارئ.","تحدث دون لوم، واسأل عن سلامته الحالية وأي خطر مستمر لإيذاء النفس.","حتى لو بدت الإصابة بسيطة، شجّع على تقييم طبي ونفسي عاجل ووضع خطة أمان."],
+      en: ["Treat the injury as a medical issue; call Egypt ambulance 123 immediately for heavy bleeding, serious burns, ingestion or loss of consciousness.","Make the area safe and get another person's help; do not leave them alone if it is safe to stay.","For external bleeding, apply direct pressure with clean gauze or cloth; do not remove an embedded object.","If a medicine or substance was swallowed, keep its packaging or name for emergency responders.","Speak without blame and ask about their immediate safety and any ongoing risk of self-harm.","Even if the injury seems minor, encourage urgent medical and mental-health assessment and a safety plan."]
+    },
+    dont: {
+      ar: ["لا تترك الشخص وحده إذا كان الخطر مستمرًا وكان بقاؤك آمنًا.","لا تحاول إحداث قيء بعد تناول مادة أو دواء.","لا تعطِ طعامًا أو شرابًا أو دواءً بعد تسمم محتمل إلا بتوجيه طبي.","لا توبخه أو تهدده أو تصف سلوكه بأنه لجذب الانتباه."],
+      en: ["Do not leave the person alone if risk continues and it is safe for you to stay.","Do not induce vomiting after a substance or medicine has been swallowed.","Do not give food, drink or medicine after possible poisoning unless instructed by a clinician.","Do not scold, threaten or dismiss the behaviour as attention-seeking."]
+    }
+  },
+  {
+    id: "acute-confusion-mental",
+    icon: "fa-triangle-exclamation",
+    urgent: true,
+    title: { ar: "التعامل مع الارتباك أو التغير المفاجئ في السلوك", en: "Responding to Sudden Confusion or Behaviour Change" },
+    when: { ar: "ارتباك مفاجئ، عدم معرفة المكان أو الأشخاص، كلام غير مترابط أو تغير حاد في السلوك أو الوعي.", en: "Sudden confusion, not recognising places or people, incoherent speech, or an abrupt change in behaviour or awareness." },
+    steps: {
+      ar: ["اعتبر الارتباك المفاجئ حالة طبية طارئة وليس مرضًا نفسيًا بالضرورة.","اتصل بالإسعاف 123 فورًا، خاصة مع حمى أو إصابة رأس أو ضعف مفاجئ أو صعوبة كلام.","ابقَ مع الشخص في مكان آمن وهادئ وراقب التنفس والاستجابة.","تحدث بجمل قصيرة وطمئنه وقل له أين هو ومن أنت دون إغراقه بالمعلومات.","جهّز قائمة الأدوية والحالات الصحية ووقت بداية الأعراض لإبلاغ الطوارئ.","إذا فقد الوعي أو لم يتنفس طبيعيًا، اتبع تعليمات الإسعاف وابدأ الإنعاش إذا كنت مدربًا."],
+      en: ["Treat sudden confusion as a medical emergency, not necessarily a mental-health condition.","Call Egypt ambulance 123 immediately, especially with fever, head injury, sudden weakness or speech difficulty.","Stay with the person in a safe, quiet place and monitor breathing and responsiveness.","Use short sentences, reassure them and explain where they are and who you are without overwhelming them.","Prepare their medicine list, health conditions and the time symptoms began for responders.","If they become unresponsive or are not breathing normally, follow emergency instructions and start CPR if trained."]
+    },
+    dont: {
+      ar: ["لا تترك الشخص وحده أو تسمح له بالقيادة.","لا تعطِه مهدئات أو أدوية غير موصوفة.","لا تفترض أن السبب نفسي أو مرتبط بالخرف دون تقييم طبي."],
+      en: ["Do not leave them alone or allow them to drive.","Do not give sedatives or unprescribed medicines.","Do not assume the cause is psychiatric or dementia without medical assessment."]
+    }
+  },
+
   {
     id: "cpr",
     icon: "fa-heart-circle-bolt",
