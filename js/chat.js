@@ -80,7 +80,7 @@
 
   function getTextDirection(value) {
     const text = String(value || "");
-    const arabic = (text.match(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/g) || []).length;
+    const arabic = (text.match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g) || []).length;
     const latin = (text.match(/[A-Za-z]/g) || []).length;
     return arabic > latin ? "rtl" : "ltr";
   }
