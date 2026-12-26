@@ -31,7 +31,7 @@
     render() {
       const notifOk = "Notification" in window;
       return `${App.pageHead("fa-pills", "nav_meds", "meds_sub")}
-      <section class="section"><div class="container two-col top">
+      <section class="section"><div class="container">
         <div class="stack">
           <div class="card reveal"><div class="card-h"><h2>${ico("fa-calendar-day")} ${t("meds_today")}</h2><span class="muted small" id="med-date"></span></div>
             <div id="med-today"></div></div>
@@ -397,10 +397,7 @@
             <p class="muted small">${t("ask_privacy")}</p>
           </form>
           <div class="card" id="my-q"></div>
-        </div>
-        <div class="card faq reveal"><h2>${ico("fa-circle-question")} ${t("faq")}</h2>
-          ${window.FAQ.map((f) => `<details><summary>${esc(L(f.q))}${ico("fa-chevron-down", "chev")}</summary><p>${esc(L(f.a))}</p></details>`).join("")}</div>
-      </div></section>`;
+        </div></div></section>`;
     },
     mount() { drawPerson(); drawQuestions(); checkReplies(false); }
   };
