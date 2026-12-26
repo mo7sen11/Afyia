@@ -118,7 +118,7 @@ nav_elderly: "رعاية كبار السن", nav_tools: "أدواتي", nav_meds
     rep_add: "إضافة تقرير زيارة", rep_date: "تاريخ الزيارة", rep_nurse: "اسم الممرض/المختص", rep_next: "الزيارة القادمة", rep_notes: "الملاحظات", rep_save: "حفظ التقرير", rep_title: "تقرير زيارة تمريضية", no_reports: "لا توجد تقارير محفوظة.",
 
     ask_sub: "أرسل استفسارك الصحي العام، وسيصل إلى فريق عافية للرد عليك عبر الموقع أو بالتواصل على رقمك.", ask_urgent: "هذا القسم للاستفسارات العامة فقط ولا يحل محل التشخيص أو الاستشارة العاجلة. في الطوارئ اتصل بالإسعاف فورًا.",
-    ask_form: "أرسل سؤالك", ask_topic: "موضوع السؤال", topic_wound: "العناية بالجروح", topic_bp: "ضغط الدم", topic_diabetes: "السكري", topic_home: "الرعاية المنزلية", topic_meds: "الأدوية", topic_elderly: "كبار السن", topic_other: "أخرى",
+    ask_form: "أرسل سؤالك", ask_topic: "موضوع السؤال", topic_mental: "الصحة النفسية", topic_wound: "العناية بالجروح", topic_bp: "ضغط الدم", topic_diabetes: "السكري", topic_home: "الرعاية المنزلية", topic_meds: "الأدوية", topic_elderly: "كبار السن", topic_other: "أخرى",
     ask_q: "سؤالك", ask_q_ph: "اشرح سؤالك بوضوح (15 حرفًا على الأقل) دون كتابة بيانات حساسة.", ask_ack: "أفهم أن هذه ليست حالة طارئة وأن الرد لا يُعد تشخيصًا طبيًا.",
     faq: "أسئلة شائعة", my_q: "أسئلتي", q_sent: "تم الإرسال", q_local: "محفوظ على جهازك", q_local_note: "الموقع غير مربوط بجدول الأسئلة بعد، لذا حُفظ سؤالك على جهازك فقط ولم يصل للفريق.", no_q: "لم ترسل أي أسئلة بعد.",
     ask_urgent_confirm: "يبدو أن رسالتك قد تصف حالة طارئة. اتصل بالإسعاف الآن بدل انتظار الرد. هل تريد المتابعة بالإرسال؟", q_saved_local: "تم حفظ سؤالك على هذا الجهاز.",
@@ -246,7 +246,7 @@ nav_elderly: "Elderly Care", nav_tools: "My Tools", nav_meds: "Medication Remind
     rep_add: "Add a visit report", rep_date: "Visit date", rep_nurse: "Nurse / professional name", rep_next: "Next visit", rep_notes: "Notes", rep_save: "Save report", rep_title: "Nursing visit report", no_reports: "No reports saved.",
 
     ask_sub: "Send a general health question. It goes to the Afiya team, who reply through the site or by contacting your number.", ask_urgent: "This section is for general enquiries only and does not replace diagnosis or urgent advice. In an emergency call the ambulance immediately.",
-    ask_form: "Send your question", ask_topic: "Topic", topic_wound: "Wound care", topic_bp: "Blood pressure", topic_diabetes: "Diabetes", topic_home: "Home care", topic_meds: "Medicines", topic_elderly: "Older adults", topic_other: "Other",
+    ask_form: "Send your question", ask_topic: "Topic", topic_mental: "Mental health", topic_wound: "Wound care", topic_bp: "Blood pressure", topic_diabetes: "Diabetes", topic_home: "Home care", topic_meds: "Medicines", topic_elderly: "Older adults", topic_other: "Other",
     ask_q: "Your question", ask_q_ph: "Explain clearly (at least 15 characters) without sensitive details.", ask_ack: "I understand this is not an emergency and that a reply is not a medical diagnosis.",
     faq: "Frequently asked questions", my_q: "My questions", q_sent: "Sent", q_local: "Saved on device", q_local_note: "The site is not yet connected to the questions sheet, so your question was saved on this device only and did not reach the team.", no_q: "You have not sent any questions yet.",
     ask_urgent_confirm: "Your message may describe an emergency. Call the ambulance now instead of waiting for a reply. Do you still want to submit?", q_saved_local: "Your question was saved on this device.",
