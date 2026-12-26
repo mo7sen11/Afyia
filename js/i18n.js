@@ -35,7 +35,7 @@ window.I18N = {
     ask_err_rate_limited: "أرسلت عدة أسئلة في وقت قصير. انتظر قليلًا ثم حاول مرة أخرى.",
     ask_err_server_error: "حدث خطأ في الخادم، حاول لاحقًا.",
     nav_label: "التنقل الرئيسي", nav_home: "الرئيسية", nav_library: "المكتبة الصحية", nav_diseases: "دليل الأمراض", nav_firstaid: "الإسعافات الأولية",
-    nav_elderly: "رعاية كبار السن", nav_tools: "أدواتي", nav_meds: "تذكير الأدوية", nav_tracker: "متابعة المؤشرات", nav_reports: "تقارير الزيارات",
+    nav_mental: "اختبارات الصحة النفسية", nav_elderly: "رعاية كبار السن", nav_tools: "أدواتي", nav_meds: "تذكير الأدوية", nav_tracker: "متابعة المؤشرات", nav_reports: "تقارير الزيارات",
     nav_ask: "اسأل ممرضًا", nav_profile: "الملف الشخصي", nav_about: "من نحن", nav_contact: "تواصل معنا",
     lang_name: "English", mode_dark: "الوضع الداكن", mode_light: "الوضع الفاتح",
     switch_lang: "Switch to English", toggle_theme: "تبديل الوضع الداكن/الفاتح", text_size: "تغيير حجم الخط", emergency: "طوارئ", menu: "القائمة", close: "إغلاق",
@@ -52,6 +52,7 @@ window.I18N = {
     prev: "السابق", next: "التالي", related: "مقالات ذات صلة", not_found: "لم يتم العثور على الصفحة.", view_all: "عرض الكل", no_results: "لا توجد نتائج مطابقة.", no_saved: "لم تحفظ أي مقالات بعد.",
     bm_added: "تمت إضافة المقال إلى المحفوظات", bm_removed: "تمت إزالة المقال من المحفوظات", categories: "التصنيفات",
     search_articles: "ابحث في المقالات...", search_diseases: "ابحث عن مرض أو عرض...",
+    mental_sub: "اختبارات ذاتية مبسطة لفهم القلق والمزاج والضغط النفسي والنوم — للتوعية وليست للتشخيص.",
     lib_sub: "مقالات توعوية مبسطة وموثوقة عن الرعاية اليومية والوقاية.", lib_note: "جميع المقالات للتوعية فقط، وتُراجع من مختص مؤهل قبل النشر.",
     cat_all: "الكل", cat_chronic: "الأمراض المزمنة", cat_nutrition: "التغذية ونمط الحياة", cat_recovery: "التعافي", cat_prevention: "الوقاية", cat_homecare: "الرعاية المنزلية", cat_saved: "المحفوظة",
 
@@ -163,7 +164,7 @@ window.I18N = {
     ask_err_rate_limited: "You sent several questions in a short time. Please wait a little and try again.",
     ask_err_server_error: "A server error occurred, please try later.",
     nav_label: "Main navigation", nav_home: "Home", nav_library: "Health Library", nav_diseases: "Diseases Guide", nav_firstaid: "First Aid",
-    nav_elderly: "Elderly Care", nav_tools: "My Tools", nav_meds: "Medication Reminder", nav_tracker: "Health Tracker", nav_reports: "Visit Reports",
+    nav_mental: "Mental Wellness Tests", nav_elderly: "Elderly Care", nav_tools: "My Tools", nav_meds: "Medication Reminder", nav_tracker: "Health Tracker", nav_reports: "Visit Reports",
     nav_ask: "Ask a Nurse", nav_profile: "Patient Profile", nav_about: "About Us", nav_contact: "Contact Us",
     lang_name: "العربية", mode_dark: "Dark mode", mode_light: "Light mode",
     switch_lang: "التبديل إلى العربية", toggle_theme: "Toggle dark / light mode", text_size: "Change text size", emergency: "Emergency", menu: "Menu", close: "Close",
@@ -180,6 +181,7 @@ window.I18N = {
     prev: "Previous", next: "Next", related: "Related articles", not_found: "Page not found.", view_all: "View all", no_results: "No matching results.", no_saved: "You have not saved any articles yet.",
     bm_added: "Article saved", bm_removed: "Article removed from saved", categories: "Categories",
     search_articles: "Search articles…", search_diseases: "Search a disease or symptom…",
+    mental_sub: "Simple self-checks to reflect on anxiety, mood, stress and sleep — for awareness, not diagnosis.",
     lib_sub: "Simple, reliable awareness articles on daily care and prevention.", lib_note: "All articles are for awareness only and should be reviewed by a qualified clinician before publication.",
     cat_all: "All", cat_chronic: "Chronic conditions", cat_nutrition: "Nutrition & lifestyle", cat_recovery: "Recovery", cat_prevention: "Prevention", cat_homecare: "Home care", cat_saved: "Saved",
 
