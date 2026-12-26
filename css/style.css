@@ -328,3 +328,12 @@ details.card > summary { display: flex; align-items: center; gap: 1rem; padding:
 .afiya-chat-form button{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:13px;color:#fff;background:var(--primary,#0e9488);cursor:pointer}.afiya-chat-form button:disabled{opacity:.55;cursor:wait}
 .afiya-chat-dots{display:inline-block;margin-inline-start:.4rem;animation:afiya-chat-pulse 1s infinite}@keyframes afiya-chat-pulse{50%{opacity:.25}}
 @media(max-width:520px){#afiya-chat-widget{inset-inline:12px;bottom:12px;display:flex;justify-content:flex-end}.afiya-chat-panel{width:100%;height:min(72dvh,620px)}}
+
+
+/* Afiya chat improvements: larger panel and correct RTL text flow */
+.afiya-chat-panel { width: min(470px, calc(100vw - 32px)); height: min(720px, calc(100dvh - 80px)); }
+.afiya-chat-log { scroll-behavior: auto; }
+.afiya-chat-bubble { direction: rtl; unicode-bidi: plaintext; text-align: start; max-width: 100%; font-size: .96rem; line-height: 1.8; }
+.afiya-chat-bubble[dir="ltr"] { direction: ltr; }
+.afiya-chat-form textarea { direction: auto; text-align: start; unicode-bidi: plaintext; }
+@media (max-width: 520px) { .afiya-chat-panel { width: 100%; height: min(86dvh, 760px); } }
