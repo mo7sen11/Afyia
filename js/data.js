@@ -37,6 +37,9 @@ window.SITE_CONFIG = {
 
 window.SOURCES = {
   WHO: { name: "WHO", url: "https://www.who.int" },
+  NIMH: { name: "NIMH", url: "https://www.nimh.nih.gov/health/topics" },
+  MedlinePlus: { name: "MedlinePlus", url: "https://medlineplus.gov/mentalhealth.html" },
+  Healthdirect: { name: "Healthdirect", url: "https://www.healthdirect.gov.au/mental-health" },
   CDC: { name: "CDC", url: "https://www.cdc.gov" },
   NHS: { name: "NHS", url: "https://www.nhs.uk" },
   RC: { name: "Red Cross", url: "https://www.redcross.org" },
@@ -105,6 +108,235 @@ window.TIPS = [
 
 /* ---------- Health library articles ---------- */
 window.ARTICLES = [
+
+  {
+    id: "mental-health-anxiety",
+    cat: "prevention", icon: "fa-brain", min: 7,
+    title: { ar: "القلق واضطرابات القلق: الأعراض وطرق التعامل", en: "Anxiety and Anxiety Disorders: Symptoms & Coping" },
+    summary: { ar: "فهم القلق الطبيعي والقلق المستمر ونوبات الهلع ومتى تحتاج إلى مساعدة متخصصة.", en: "Understand everyday anxiety, persistent anxiety and panic attacks, and when to seek professional support." },
+    body: [
+      H("ما هو القلق؟", "What is anxiety?"),
+      P("القلق استجابة طبيعية للتوتر أو الخطر. يصبح اضطرابًا محتملًا عندما يكون مفرطًا أو مستمرًا ويؤثر في النوم أو الدراسة أو العمل أو العلاقات. لا يمكن تأكيد التشخيص من الأعراض وحدها.", "Anxiety is a normal response to stress or perceived danger. It may indicate a disorder when it is excessive, persistent and interferes with sleep, work, study or relationships. Symptoms alone cannot confirm a diagnosis."),
+      H("أعراض شائعة", "Common symptoms"),
+      UL(["قلق أو خوف يصعب التحكم فيه وتوقع الأسوأ باستمرار.","تململ وتوتر عضلي ورجفة أو تعرّق وخفقان.","صعوبة التركيز أو النوم وسرعة الانفعال.","تجنب مواقف أو أماكن بسبب الخوف.","نوبات هلع مفاجئة قد يصاحبها ضيق نفس أو دوخة أو إحساس بفقدان السيطرة."], ["Excessive, hard-to-control worry and expecting the worst.","Restlessness, muscle tension, trembling, sweating or a racing heart.","Difficulty concentrating or sleeping and irritability.","Avoiding situations or places because of fear.","Sudden panic episodes, sometimes with breathlessness, dizziness or fear of losing control."]),
+      H("ما الذي قد يساعد؟", "What may help?"),
+      UL(["تنفّس ببطء وهدوء، واجعل الزفير أطول قليلًا من الشهيق دون إجبار النفس.","جرّب تمرين التأريض 5-4-3-2-1: لاحظ 5 أشياء تراها، و4 تلمسها، و3 تسمعها، و2 تشمها، وشيئًا تتذوقه.","حافظ على مواعيد نوم منتظمة، وقلّل الكافيين ومشروبات الطاقة.","قسّم المهام الكبيرة إلى خطوات صغيرة، ودوّن ما يقلقك وما يمكنك فعله الآن.","تحدث مع شخص تثق به، وفكّر في العلاج النفسي مثل العلاج المعرفي السلوكي (CBT)."], ["Try slow, comfortable breathing, allowing the exhale to be slightly longer than the inhale.","Try 5-4-3-2-1 grounding: notice 5 things you see, 4 you feel, 3 you hear, 2 you smell and 1 you taste.","Keep a regular sleep routine and reduce caffeine and energy drinks.","Break large tasks into small steps; write down worries and one action you can take now.","Talk with someone you trust and consider psychotherapy such as cognitive behavioural therapy (CBT)."]),
+      H("متى تطلب المساعدة؟", "When to seek help"),
+      P("اطلب تقييمًا من طبيب أو أخصائي نفسي إذا استمرت الأعراض أو زادت أو عطّلت حياتك اليومية، أو إذا بدأت تستخدم الكحول أو الأدوية دون وصفة للتعامل معها. اطلب مساعدة طارئة فورًا عند خطر إيذاء النفس أو عدم القدرة على البقاء آمنًا.", "Arrange an assessment with a doctor or mental-health professional if symptoms persist, worsen or disrupt daily life, or if you use alcohol or non-prescribed medicines to cope. Seek emergency help immediately if there is a risk of self-harm or you cannot stay safe."),
+      WARN("إذا وُجدت أفكار انتحارية أو خطر مباشر: لا تترك الشخص وحده، أبعد وسائل الأذى إن أمكن بأمان، واطلب الطوارئ فورًا (الإسعاف في مصر 123).", "If there are suicidal thoughts or immediate danger: stay with the person, safely reduce access to means of harm if possible, and seek emergency help immediately (Egypt ambulance: 123).")
+    ],
+    sources: ["WHO", "NIMH", "NHS"]
+  },
+  {
+    id: "mental-health-stress",
+    cat: "prevention", icon: "fa-cloud", min: 6,
+    title: { ar: "الضغط النفسي والتوتر والإجهاد", en: "Stress, Pressure and Emotional Strain" },
+    summary: { ar: "علامات التوتر الجسدية والنفسية، وأساليب عملية للتعامل معه ومنع تفاقمه.", en: "Physical and emotional signs of stress, practical coping skills and ways to prevent it from escalating." },
+    body: [
+      H("ما هو الضغط النفسي؟", "What is stress?"),
+      P("هو استجابة الجسم والعقل لمطالب أو تحديات. قد يكون قصير المدى، لكن استمراره دون تعافٍ قد يؤثر في الصحة والنوم والمزاج.", "Stress is the body and mind's response to demands or challenges. It can be short-term, but ongoing stress without recovery can affect health, sleep and mood."),
+      H("علامات التوتر", "Signs of stress"),
+      UL(["صداع أو شد عضلي أو اضطراب المعدة.","سرعة ضربات القلب أو التعرّق أو الإرهاق.","العصبية وسرعة الانفعال أو البكاء.","صعوبة النوم أو التركيز أو اتخاذ القرار.","الانسحاب من الآخرين أو تغير الشهية."], ["Headaches, muscle tension or stomach upset.","A racing heart, sweating or fatigue.","Irritability, emotional sensitivity or tearfulness.","Difficulty sleeping, concentrating or making decisions.","Withdrawing from others or changes in appetite."]),
+      H("خطوات عملية", "Practical steps"),
+      UL(["حدّد مصدر الضغط واكتب ما يقع تحت سيطرتك وما لا يقع.","استخدم فترات راحة قصيرة، وتمدد أو امشِ بانتظام.","حافظ على الطعام والماء والنوم، وقلّل الكافيين خاصة مساءً.","اطلب الدعم ووزّع المسؤوليات بدل محاولة فعل كل شيء وحدك.","تدرّب على الاسترخاء أو التأمل أو التنفس الهادئ."], ["Identify the source and separate what you can control from what you cannot.","Take short breaks, stretch and walk regularly.","Maintain meals, hydration and sleep; limit caffeine, especially in the evening.","Ask for support and share responsibilities rather than doing everything alone.","Practise relaxation, mindfulness or calm breathing."]),
+      P("إذا أصبح التوتر شديدًا أو مستمرًا أو صاحبه اكتئاب أو نوبات هلع أو تعطل واضح للحياة، تحدث مع مختص. لا تعتمد على المهدئات أو الكحول دون توجيه طبي.", "If stress becomes severe or persistent, or is accompanied by depression, panic attacks or major disruption to daily life, speak with a professional. Do not rely on sedatives or alcohol without medical guidance."),
+      WARN("ألم الصدر الشديد أو ضيق التنفس الجديد أو الإغماء لا تفترض أنه توتر؛ اطلب تقييمًا طبيًا عاجلًا.", "Do not assume severe chest pain, new breathlessness or fainting is stress; seek urgent medical assessment.")
+    ],
+    sources: ["WHO", "NHS", "NIMH"]
+  },
+  {
+    id: "mental-health-mood",
+    cat: "prevention", icon: "fa-face-smile", min: 6,
+    title: { ar: "تقلبات المزاج والصحة النفسية اليومية", en: "Mood Changes and Everyday Mental Wellbeing" },
+    summary: { ar: "الفرق بين تغير المزاج الطبيعي والتغيرات المستمرة التي تحتاج تقييمًا.", en: "Learn the difference between normal mood changes and persistent changes that deserve assessment." },
+    body: [
+      H("فهم المزاج", "Understanding mood"),
+      P("يتغير المزاج مع النوم والضغوط والظروف الصحية والحياتية. يصبح التغير أكثر أهمية عندما يكون شديدًا أو يستمر أو يؤثر في الأداء والعلاقات.", "Mood naturally changes with sleep, stress, health and life events. A change deserves attention when it is intense, persistent or affects functioning and relationships."),
+      H("راقب هذه العلامات", "Signs to notice"),
+      UL(["حزن أو فراغ أو فقدان المتعة معظم الأيام.","قلق أو عصبية غير معتادة.","تغير واضح في النوم أو الشهية والطاقة.","اندفاع أو نشاط غير معتاد مع قلة الحاجة للنوم أو أفكار متسارعة.","صعوبة أداء المسؤوليات أو الانعزال."], ["Sadness, emptiness or loss of interest most days.","Unusual anxiety or irritability.","Marked changes in sleep, appetite or energy.","Unusual impulsivity or high activity with little need for sleep or racing thoughts.","Difficulty meeting responsibilities or social withdrawal."]),
+      H("ماذا تفعل؟", "What can you do?"),
+      UL(["سجّل المزاج والنوم والطاقة والأحداث لمدة أسبوعين لملاحظة الأنماط.","حافظ على روتين يومي ونشاط بدني مناسب وتواصل اجتماعي.","تجنب تشخيص نفسك من اختبار قصير أو منشور على الإنترنت.","اطلب تقييمًا طبيًا إذا استمرت التغيرات أو أثرت في حياتك."], ["Track mood, sleep, energy and events for two weeks to notice patterns.","Keep a daily routine, suitable physical activity and social contact.","Do not self-diagnose from a short quiz or online post.","Seek clinical assessment if changes persist or affect daily life."]),
+      WARN("قلة النوم الشديدة مع نشاط أو اندفاع غير معتاد، أو أفكار إيذاء النفس، تستلزم تواصلًا عاجلًا مع مختص أو الطوارئ حسب درجة الخطر.", "Severely reduced sleep with unusual energy or impulsivity, or thoughts of self-harm, require prompt professional help or emergency care depending on risk.")
+    ],
+    sources: ["NIMH", "WHO", "NHS"]
+  },
+  {
+    id: "depression-guide",
+    cat: "prevention", icon: "fa-cloud-rain", min: 8,
+    title: { ar: "الاكتئاب: الأعراض والدعم والعلاج", en: "Depression: Symptoms, Support and Treatment" },
+    summary: { ar: "الاكتئاب حالة صحية قابلة للعلاج وليست ضعفًا أو مجرد حزن عابر.", en: "Depression is a treatable health condition, not weakness or simply a passing sadness." },
+    body: [
+      H("الأعراض المحتملة", "Possible symptoms"),
+      UL(["حزن أو فراغ أو فقدان اهتمام ومتعة.","تعب أو بطء أو تهيج مستمر.","تغير النوم أو الشهية أو الوزن.","الشعور بالذنب أو انعدام القيمة أو اليأس.","ضعف التركيز وصعوبة اتخاذ القرار.","أفكار عن الموت أو إيذاء النفس."], ["Persistent sadness, emptiness or loss of interest and pleasure.","Fatigue, slowing down or persistent irritability.","Changes in sleep, appetite or weight.","Guilt, worthlessness or hopelessness.","Poor concentration and difficulty making decisions.","Thoughts about death or self-harm."]),
+      P("عادةً ينظر المختص إلى استمرار الأعراض أسبوعين أو أكثر وتأثيرها في الحياة، مع استبعاد أسباب صحية أو دوائية أخرى. التشخيص للمختص فقط.", "A professional generally considers symptoms lasting two weeks or more and their impact on life, while checking for other medical or medication-related causes. Diagnosis belongs to a qualified clinician."),
+      H("العلاج والدعم", "Treatment and support"),
+      UL(["قد يشمل العلاج النفسي، أو الأدوية، أو الجمع بينهما حسب التقييم.","ساعد الشخص بالاستماع دون لوم أو تقليل من مشاعره.","شجّع على خطوات يومية صغيرة وطلب المساعدة المهنية.","لا توقف مضاد الاكتئاب أو تغيّر جرعته دون الطبيب."], ["Treatment may include psychotherapy, medication or both, based on assessment.","Listen without blame or minimising the person's feelings.","Encourage small daily steps and professional support.","Never stop or change an antidepressant dose without the prescriber."]),
+      WARN("إذا كان الشخص لديه خطة أو نية لإيذاء نفسه، أو لا يستطيع الحفاظ على سلامته، فلا تتركه وحده واطلب الطوارئ فورًا.", "If someone has a plan or intent to harm themselves, or cannot stay safe, do not leave them alone and seek emergency help immediately.")
+    ],
+    sources: ["WHO", "NIMH", "NHS"]
+  },
+  {
+    id: "panic-attack",
+    cat: "prevention", icon: "fa-heart-pulse", min: 6,
+    title: { ar: "نوبة الهلع: كيف تتصرف بأمان؟", en: "Panic Attacks: How to Respond Safely" },
+    summary: { ar: "التعرف على نوبة الهلع وخطوات مساعدة الشخص مع الانتباه للأعراض الطبية الخطيرة.", en: "Recognise a panic attack, support someone calmly and watch for medical warning signs." },
+    body: [
+      P("نوبة الهلع موجة مفاجئة من الخوف الشديد قد يصاحبها خفقان ورجفة وتعرق وضيق نفس ودوخة أو خوف من الموت. الأعراض قد تشبه حالات طبية أخرى، لذلك لا تفترض أنها هلع خاصة إذا كانت أول مرة.", "A panic attack is a sudden wave of intense fear that may include palpitations, trembling, sweating, breathlessness, dizziness or fear of dying. Symptoms can resemble medical emergencies, so do not assume it is panic, especially for a first episode."),
+      H("كيف تساعد؟", "How to help"),
+      UL(["ابقَ هادئًا وتحدث بصوت مطمئن وبجمل قصيرة.","اسأل الشخص ما الذي يساعده، وامنحه مساحة ومكانًا هادئًا وآمنًا.","شجعه على تنفس لطيف وبطيء دون إجباره على أخذ أنفاس عميقة.","وجّهه للتركيز على أشياء يراها أو يلمسها حوله.","ابقَ معه حتى تهدأ الأعراض، ثم شجعه على طلب تقييم إذا تكررت."], ["Stay calm and speak reassuringly in short sentences.","Ask what would help; offer a quiet, safe space.","Encourage gentle, slow breathing without forcing deep breaths.","Help them focus on things they can see or touch around them.","Stay until symptoms settle, then encourage assessment if episodes recur."]),
+      WARN("اتصل بالإسعاف عند ألم صدر جديد أو شديد، إغماء، صعوبة تنفس شديدة، ضعف مفاجئ، أو إذا لم تكن متأكدًا من السبب.", "Call emergency services for new or severe chest pain, fainting, severe breathing difficulty, sudden weakness, or when the cause is uncertain.")
+    ],
+    sources: ["NHS", "NIMH"]
+  },
+  {
+    id: "sleep-mental-health",
+    cat: "prevention", icon: "fa-moon", min: 5,
+    title: { ar: "النوم والصحة النفسية", en: "Sleep and Mental Health" },
+    summary: { ar: "عادات نوم تدعم المزاج والتركيز وتساعد على تقليل التوتر.", en: "Sleep habits that support mood and concentration and help reduce stress." },
+    body: [
+      UL(["حاول الاستيقاظ والنوم في مواعيد متقاربة يوميًا.","اجعل غرفة النوم هادئة ومظلمة ومريحة.","قلّل الشاشات والضوء القوي قبل النوم.","تجنب الكافيين في الساعات المتأخرة، والوجبات الثقيلة قرب النوم.","إذا لم تستطع النوم، مارس نشاطًا هادئًا ثم عد للفراش عند الشعور بالنعاس."], ["Keep sleep and wake times consistent each day.","Make the bedroom quiet, dark and comfortable.","Reduce screens and bright light before bedtime.","Avoid late caffeine and heavy meals close to bedtime.","If unable to sleep, do a quiet activity and return to bed when sleepy."]),
+      P("اطلب تقييمًا إذا استمر الأرق أو أثر في يومك، أو وُجد شخير شديد مع اختناق أثناء النوم أو نعاس خطير نهارًا. لا تستخدم منومات دون استشارة.", "Seek assessment if insomnia persists or affects your day, or if there is loud snoring with choking during sleep or dangerous daytime sleepiness. Do not use sleeping pills without advice."),
+    ],
+    sources: ["NHS", "NIMH"]
+  },
+  {
+    id: "antidepressant-side-effects",
+    cat: "prevention", icon: "fa-pills", min: 8,
+    title: { ar: "الآثار الجانبية لمضادات الاكتئاب", en: "Side Effects of Antidepressants" },
+    summary: { ar: "الأعراض الشائعة والخطيرة المحتملة لمضادات الاكتئاب ومتى تتواصل مع الطبيب.", en: "Common and serious possible effects of antidepressants and when to contact a clinician." },
+    body: [
+      P("تختلف الآثار حسب الدواء والجرعة والشخص. كثير من الأعراض المبكرة قد تتحسن خلال أسابيع، لكن لا يمكن ضمان ذلك ولا ينبغي تجاهل الأعراض المزعجة.", "Effects vary by medicine, dose and individual. Many early effects may improve over weeks, but this is not guaranteed and troublesome symptoms should not be ignored."),
+      H("آثار شائعة محتملة", "Possible common effects"),
+      UL(["غثيان أو اضطراب المعدة أو إسهال أو إمساك.","صداع أو دوخة أو تعرّق وجفاف الفم.","نعاس أو أرق أو أحلام مزعجة.","تغير الشهية أو الوزن.","قلق أو تململ أو رجفة في بداية العلاج.","انخفاض الرغبة الجنسية أو صعوبة الوصول للنشوة أو مشكلات الانتصاب."], ["Nausea, stomach upset, diarrhoea or constipation.","Headache, dizziness, sweating or dry mouth.","Sleepiness, insomnia or vivid dreams.","Changes in appetite or weight.","Anxiety, restlessness or tremor when starting treatment.","Reduced libido, difficulty reaching orgasm or erectile problems."]),
+      H("علامات تستدعي مساعدة عاجلة", "Warning signs needing urgent help"),
+      UL(["أفكار انتحارية جديدة أو متزايدة أو تغير سلوكي شديد، خصوصًا عند بدء العلاج أو تعديل الجرعة.","هياج شديد مع حمى وتعرق وارتباك ورعشة أو نفضات عضلية؛ قد تشير إلى متلازمة السيروتونين.","نشاط ومزاج مرتفعان بشكل غير معتاد مع قلة الحاجة للنوم أو سلوك اندفاعي.","تورم الوجه أو اللسان أو صعوبة التنفس: احتمال حساسية شديدة."], ["New or worsening suicidal thoughts or severe behavioural changes, especially after starting or changing a dose.","Severe agitation with fever, sweating, confusion, tremor or muscle jerks may indicate serotonin syndrome.","Unusually elevated energy or mood with little need for sleep or impulsive behaviour.","Face or tongue swelling or difficulty breathing: possible severe allergic reaction."]),
+      H("نصائح السلامة", "Safety advice"),
+      UL(["لا توقف الدواء فجأة ولا تغيّر الجرعة بنفسك؛ قد يسبب التوقف أعراض انسحاب أو عودة الأعراض.","أخبر الطبيب والصيدلي بكل الأدوية والمكملات والأعشاب لتجنب التداخلات.","اسأل عن المدة المتوقعة لبدء التحسن وخطة المتابعة وما يجب فعله عند نسيان جرعة.","راقب التغيرات المزاجية واطلب المساعدة مبكرًا."], ["Do not stop suddenly or change the dose yourself; withdrawal symptoms or relapse may occur.","Tell your prescriber and pharmacist about all medicines, supplements and herbs to check interactions.","Ask how long improvement may take, when follow-up is due and what to do after a missed dose.","Monitor mood changes and seek help early."]),
+      WARN("صعوبة التنفس أو تورم اللسان/الحلق أو خطر إيذاء النفس أو أعراض شديدة مفاجئة: اطلب الطوارئ فورًا.", "Breathing difficulty, tongue/throat swelling, risk of self-harm or sudden severe symptoms require emergency help.")
+    ],
+    sources: ["NHS", "MedlinePlus", "NIMH"]
+  },
+  {
+    id: "antianxiety-side-effects",
+    cat: "prevention", icon: "fa-capsules", min: 8,
+    title: { ar: "الآثار الجانبية لأدوية القلق ومضادات القلق", en: "Side Effects of Anti-Anxiety Medicines" },
+    summary: { ar: "الفرق بين مضادات القلق المختلفة ومخاطر النعاس والاعتماد والتداخلات.", en: "Differences between anti-anxiety medicines and the risks of sedation, dependence and interactions." },
+    body: [
+      P("مصطلح أدوية القلق يشمل مجموعات مختلفة. قد تُستخدم بعض مضادات الاكتئاب للقلق، بينما قد توصف البنزوديازيبينات لفترات قصيرة في حالات محددة. اختيار الدواء قرار طبي.", "Anti-anxiety medicines include different classes. Some antidepressants are used for anxiety, while benzodiazepines may be prescribed short-term in selected situations. Medicine choice is a clinical decision."),
+      H("آثار محتملة حسب المجموعة", "Possible effects by class"),
+      UL(["SSRIs/SNRIs: غثيان، صداع، دوخة، تعرّق، اضطراب النوم، تغيرات جنسية، وأحيانًا زيادة القلق مؤقتًا عند البداية.","البنزوديازيبينات: نعاس ودوخة وضعف التركيز والذاكرة وبطء رد الفعل وعدم اتزان.","بوسبيرون: دوخة أو صداع أو غثيان أو تململ لدى بعض الأشخاص.","حاصرات بيتا التي قد تستخدم لبعض الأعراض الجسدية: تعب أو برودة الأطراف أو دوخة؛ لا تناسب بعض مرضى الربو أو بطء القلب."], ["SSRIs/SNRIs: nausea, headache, dizziness, sweating, sleep changes, sexual effects and sometimes temporary increased anxiety at first.","Benzodiazepines: drowsiness, dizziness, impaired concentration and memory, slower reactions and poor coordination.","Buspirone: dizziness, headache, nausea or restlessness in some people.","Beta-blockers sometimes used for physical symptoms: fatigue, cold extremities or dizziness; they may be unsuitable for some people with asthma or a slow heart rate."]),
+      H("مخاطر مهمة", "Important risks"),
+      UL(["البنزوديازيبينات قد تسبب التحمل والاعتماد وأعراض انسحاب، خاصة مع الاستخدام المنتظم أو المطوّل.","الجمع بينها وبين الكحول أو الأفيونات أو المهدئات قد يسبب تثبيطًا خطيرًا للتنفس.","قد تتأثر القدرة على القيادة أو تشغيل الآلات؛ تجنب ذلك إذا شعرت بالنعاس أو بطء الاستجابة.","لا توقف البنزوديازيبين فجأة بعد الاستخدام المنتظم؛ يجب أن يضع الطبيب خطة خفض تدريجي."], ["Benzodiazepines can cause tolerance, dependence and withdrawal, especially with regular or prolonged use.","Combining them with alcohol, opioids or other sedatives can dangerously suppress breathing.","Driving or operating machinery may be unsafe if drowsy or slowed.","Do not abruptly stop a benzodiazepine after regular use; a clinician should plan any gradual reduction."]),
+      WARN("بطء أو صعوبة التنفس، صعوبة الإيقاظ، أو فقدان الوعي بعد مهدئ: حالة طارئة. اطلب الإسعاف فورًا.", "Slow or difficult breathing, inability to wake, or unconsciousness after a sedative is an emergency. Call emergency services.")
+    ],
+    sources: ["NIMH", "NHS", "Healthdirect"]
+  },
+  {
+    id: "antipsychotic-side-effects",
+    cat: "prevention", icon: "fa-prescription-bottle-medical", min: 8,
+    title: { ar: "الآثار الجانبية لمضادات الذهان", en: "Side Effects of Antipsychotic Medicines" },
+    summary: { ar: "الآثار الحركية والتمثيل الغذائي والهرمونية والعلامات النادرة الخطيرة.", en: "Movement, metabolic and hormonal effects, plus rare serious warning signs." },
+    body: [
+      P("تُستخدم مضادات الذهان لحالات محددة مثل الذهان والفصام وبعض نوبات اضطراب ثنائي القطب. تختلف آثارها كثيرًا بين الأدوية والأشخاص، وتحتاج متابعة منتظمة.", "Antipsychotics are used for conditions such as psychosis, schizophrenia and some bipolar episodes. Effects vary considerably by medicine and person and require regular monitoring."),
+      H("آثار شائعة محتملة", "Possible common effects"),
+      UL(["النعاس أو الدوخة أو انخفاض ضغط الدم عند الوقوف.","زيادة الشهية والوزن، وقد ترتفع مستويات السكر والدهون.","جفاف الفم أو الإمساك أو تشوش الرؤية.","تململ داخلي وصعوبة الجلوس ساكنًا (أكاثيزيا).","تيبس أو رجفة أو بطء الحركة أو حركات لا إرادية.","تغيرات هرمونية أو جنسية أو اضطراب الدورة حسب الدواء."], ["Sleepiness, dizziness or low blood pressure on standing.","Increased appetite and weight; blood glucose and lipids may rise.","Dry mouth, constipation or blurred vision.","Inner restlessness and inability to sit still (akathisia).","Stiffness, tremor, slowed movement or involuntary movements.","Hormonal, sexual or menstrual changes depending on the medicine."]),
+      H("علامات نادرة وخطيرة", "Rare but serious warning signs"),
+      UL(["حمّى شديدة مع تيبس عضلي وارتباك وتعرق أو تغير الوعي: احتمال المتلازمة الخبيثة للدواء المضاد للذهان.","حركات لا إرادية جديدة أو متزايدة في الوجه أو اللسان أو الأطراف.","إغماء أو خفقان شديد أو ألم صدر.","عطش وتبول شديدان مع قيء أو ارتباك قد يشيران لارتفاع خطير في السكر."], ["High fever with severe muscle stiffness, confusion, sweating or altered consciousness may indicate neuroleptic malignant syndrome.","New or worsening involuntary movements of the face, tongue or limbs.","Fainting, severe palpitations or chest pain.","Extreme thirst and urination with vomiting or confusion may indicate dangerously high blood sugar."]),
+      H("المتابعة والسلامة", "Monitoring and safety"),
+      UL(["لا توقف الدواء ولا تعدّل الجرعة دون الطبيب.","قد يطلب الطبيب متابعة الوزن والضغط والسكر والدهون والحركة، وأحيانًا تخطيط القلب أو تحاليل أخرى.","أبلغ الطبيب عن الحمل أو التخطيط له أو الرضاعة وكل الأدوية الأخرى.","اسأل عن أي أثر جانبي؛ توجد أحيانًا بدائل أو طرق للتعامل معه."], ["Do not stop or adjust the medicine without your prescriber.","Your clinician may monitor weight, blood pressure, glucose, lipids and movement, and sometimes ECG or other tests.","Tell your clinician about pregnancy, plans for pregnancy, breastfeeding and all other medicines.","Report side effects; alternatives or ways to manage them may be available."]),
+      WARN("حمّى مع تيبس شديد أو اضطراب وعي، أو صعوبة تنفس/تورم الوجه، أو إغماء: اطلب الطوارئ فورًا.", "Fever with severe rigidity or altered consciousness, breathing difficulty/facial swelling, or fainting requires emergency care.")
+    ],
+    sources: ["NHS", "NIMH", "MedlinePlus"]
+  },
+  {
+    id: "mood-stabilizer-safety",
+    cat: "prevention", icon: "fa-scale-balanced", min: 7,
+    title: { ar: "مثبتات المزاج: الاستخدام الآمن والمتابعة", en: "Mood Stabilizers: Safe Use and Monitoring" },
+    summary: { ar: "معلومات عامة عن الليثيوم وبعض مثبتات المزاج والتحاليل والتحذيرات.", en: "General information about lithium and other mood stabilizers, monitoring and precautions." },
+    body: [
+      P("تُستخدم مثبتات المزاج في حالات مثل اضطراب ثنائي القطب. تختلف المتابعة والآثار حسب الدواء، ولا يجوز بدء العلاج أو إيقافه ذاتيًا.", "Mood stabilizers are used in conditions such as bipolar disorder. Monitoring and effects differ by medicine; never start or stop treatment on your own."),
+      UL(["الليثيوم يحتاج متابعة مستوى الدواء بالدم ووظائف الكلى والغدة الدرقية وفق جدول الطبيب.","الجفاف أو القيء أو الإسهال أو تغير كمية الملح قد يؤثر في مستوى الليثيوم؛ اطلب نصيحة طبية عند حدوثها.","قد تسبب بعض الأدوية الأخرى مثل فالبروات أو لاموتريجين آثارًا مختلفة، ومنها اضطرابات المعدة أو الدوخة أو طفح جلدي.","طفح جلدي جديد أو متفاقم أثناء لاموتريجين يحتاج تواصلًا طبيًا عاجلًا، خاصة مع فقاعات أو تقرحات أو حمى."], ["Lithium requires scheduled blood-level checks and kidney and thyroid monitoring.","Dehydration, vomiting, diarrhoea or changes in salt intake can affect lithium levels; seek medical advice if these occur.","Other medicines such as valproate or lamotrigine have different effects, including stomach upset, dizziness or rash.","A new or worsening rash while taking lamotrigine needs urgent medical advice, especially with blisters, sores or fever."]),
+      WARN("قيء أو إسهال شديد، رجفة قوية، ترنح، كلام متثاقل أو ارتباك أثناء تناول الليثيوم قد يدل على سمية: اطلب تقييمًا عاجلًا ولا تأخذ جرعة إضافية قبل التوجيه الطبي.", "Severe vomiting or diarrhoea, marked tremor, unsteadiness, slurred speech or confusion while taking lithium may indicate toxicity: seek urgent assessment and do not take another dose until medically advised.")
+    ],
+    sources: ["NHS", "NIMH", "MedlinePlus"]
+  },
+  {
+    id: "ptsd-guide",
+    cat: "prevention", icon: "fa-shield-heart", min: 7,
+    title: { ar: "اضطراب ما بعد الصدمة (PTSD)", en: "Post-Traumatic Stress Disorder (PTSD)" },
+    summary: { ar: "أعراض قد تظهر بعد تجربة صادمة وطرق العلاج والدعم دون لوم أو ضغط.", en: "Symptoms that may follow trauma and ways to offer support without blame or pressure." },
+    body: [
+      UL(["ذكريات أو كوابيس متكررة مرتبطة بالحدث.","تجنب الأماكن أو الأشخاص أو الأفكار التي تذكّر بالصدمة.","الشعور المستمر بالتأهب أو الفزع وصعوبة النوم.","خدر عاطفي أو شعور بالذنب أو الانفصال عن الآخرين."], ["Recurring memories or nightmares related to the event.","Avoiding places, people or thoughts that remind the person of the trauma.","Feeling constantly on guard or easily startled, with sleep difficulties.","Emotional numbness, guilt or feeling detached from others."]),
+      P("ليس كل من يمر بصدمة يصاب باضطراب ما بعد الصدمة. العلاج النفسي المتخصص قد يساعد، وقد تُستخدم أدوية وفق تقييم الطبيب. لا تجبر الشخص على سرد تفاصيل التجربة؛ استمع واحترم اختياراته.", "Not everyone who experiences trauma develops PTSD. Specialist psychotherapy can help, and medication may be considered after clinical assessment. Do not pressure someone to describe the trauma; listen and respect their choices."),
+      WARN("إذا كان الشخص في خطر مباشر أو يفكر في إيذاء نفسه، اطلب مساعدة طارئة فورًا.", "If the person is in immediate danger or thinking of self-harm, seek emergency help immediately.")
+    ],
+    sources: ["WHO", "NIMH", "NHS"]
+  },
+  {
+    id: "ocd-guide",
+    cat: "prevention", icon: "fa-arrows-rotate", min: 7,
+    title: { ar: "الوسواس القهري (OCD)", en: "Obsessive-Compulsive Disorder (OCD)" },
+    summary: { ar: "فهم الأفكار الاقتحامية والطقوس المتكررة والعلاج الفعّال.", en: "Understand intrusive thoughts, repetitive rituals and evidence-based treatment." },
+    body: [
+      P("يتضمن الوسواس القهري أفكارًا أو صورًا أو اندفاعات متكررة وغير مرغوبة (وساوس)، وسلوكيات أو أفعالًا ذهنية متكررة يشعر الشخص أنه مضطر لفعلها لتخفيف القلق (أفعال قهرية).", "OCD involves repeated unwanted thoughts, images or urges (obsessions) and repeated behaviours or mental acts a person feels driven to perform to reduce distress (compulsions)."),
+      UL(["الخوف المفرط من التلوث أو إيذاء الآخرين دون قصد.","التحقق أو الغسل أو الترتيب أو العد بصورة متكررة.","استهلاك وقت طويل أو تعطيل الدراسة والعمل والعلاقات.","الشعور بالضيق عند مقاومة الطقوس."], ["Excessive fears of contamination or accidentally harming others.","Repeated checking, washing, arranging or counting.","Time-consuming symptoms that disrupt work, study or relationships.","Distress when trying to resist rituals."]),
+      P("العلاج المعرفي السلوكي المتخصص، وخاصة التعرض ومنع الاستجابة (ERP)، من العلاجات الفعالة. قد يوصي الطبيب بدواء في بعض الحالات. لا تحكم على الشخص أو تسخر من الأعراض.", "Specialist CBT, particularly exposure and response prevention (ERP), is an effective treatment. A clinician may recommend medication in some cases. Do not judge or ridicule the person."),
+    ],
+    sources: ["NIMH", "NHS"]
+  },
+  {
+    id: "bipolar-guide",
+    cat: "prevention", icon: "fa-wave-square", min: 8,
+    title: { ar: "اضطراب ثنائي القطب وتقلبات نوبات المزاج", en: "Bipolar Disorder and Mood Episodes" },
+    summary: { ar: "التعرف على نوبات الهوس والاكتئاب وأهمية التشخيص والمتابعة.", en: "Recognise manic and depressive episodes and understand the importance of assessment and follow-up." },
+    body: [
+      P("اضطراب ثنائي القطب يتضمن نوبات تغير واضحة في المزاج والطاقة والنشاط، وليس مجرد تقلبات يومية عادية. التشخيص يحتاج تقييمًا متخصصًا للتاريخ والأعراض.", "Bipolar disorder involves distinct episodes of changes in mood, energy and activity; it is not simply everyday mood swings. Diagnosis requires specialist assessment of symptoms and history."),
+      H("علامات نوبة الهوس أو الهوس الخفيف", "Signs of mania or hypomania"),
+      UL(["طاقة أو نشاط مرتفع بشكل غير معتاد.","قلة الحاجة للنوم دون الشعور بالتعب.","كلام سريع أو أفكار متسارعة.","ثقة مفرطة أو اندفاع ومخاطرة أو إنفاق غير معتاد.","تشتت وصعوبة إكمال المهام."], ["Unusually high energy or activity.","Needing much less sleep without feeling tired.","Rapid speech or racing thoughts.","Overconfidence, impulsivity, risk-taking or unusual spending.","Distractibility and difficulty completing tasks."]),
+      H("علامات نوبة اكتئاب", "Signs of a depressive episode"),
+      UL(["حزن أو فقدان متعة مستمر.","انخفاض الطاقة وتغير النوم أو الشهية.","الشعور باليأس أو الذنب وصعوبة التركيز.","أفكار عن الموت أو إيذاء النفس."], ["Persistent sadness or loss of pleasure.","Low energy and changes in sleep or appetite.","Hopelessness, guilt or difficulty concentrating.","Thoughts of death or self-harm."]),
+      P("العلاج قد يشمل مثبتات المزاج أو أدوية أخرى وعلاجًا نفسيًا وروتين نوم ومتابعة منتظمة. لا تستخدم مضاد اكتئاب وحده أو تغيّر أي علاج دون الطبيب؛ بعض الخطط قد تحتاج احتياطات خاصة لتجنب تحفيز الهوس.", "Treatment may include mood stabilisers or other medicines, psychotherapy, a sleep routine and regular follow-up. Do not use an antidepressant alone or change treatment without a clinician; some plans need special precautions to avoid triggering mania."),
+      WARN("هوس شديد مع سلوك خطر أو ذهان أو عجز عن العناية بالنفس، أو خطر إيذاء النفس، يتطلب مساعدة عاجلة.", "Severe mania with dangerous behaviour, psychosis or inability to care for oneself, or risk of self-harm, requires urgent help.")
+    ],
+    sources: ["NIMH", "NHS"]
+  },
+  {
+    id: "psychosis-guide",
+    cat: "prevention", icon: "fa-brain", min: 7,
+    title: { ar: "الذهان والهلوسة والأوهام: متى نطلب المساعدة؟", en: "Psychosis, Hallucinations and Delusions: When to Seek Help" },
+    summary: { ar: "معلومات مبسطة عن تغير إدراك الواقع وأهمية التقييم المبكر.", en: "An introduction to changes in perception of reality and the importance of early assessment." },
+    body: [
+      P("الذهان وصف لمجموعة أعراض قد تؤثر في إدراك الواقع، مثل سماع أو رؤية أشياء لا يدركها الآخرون أو اعتقادات ثابتة غير متوافقة مع الأدلة. قد ترتبط أسباب متعددة نفسية أو طبية أو دوائية أو مرتبطة بمواد.", "Psychosis describes symptoms that can affect a person's sense of reality, such as hearing or seeing things others do not, or holding fixed beliefs inconsistent with evidence. Causes can be psychiatric, medical, medication-related or substance-related."),
+      UL(["سماع أصوات أو رؤية أشياء غير موجودة للآخرين.","شكوك أو اعتقادات قوية غير معتادة.","كلام أو تفكير مشوش وصعوبة تنظيم الأفكار.","انسحاب اجتماعي أو تراجع واضح في الأداء."], ["Hearing voices or seeing things others do not.","Unusual, strongly held suspicious beliefs.","Confused speech or difficulty organising thoughts.","Social withdrawal or a marked decline in functioning."]),
+      P("التقييم الطبي المبكر مهم لاستبعاد الأسباب الجسدية والدوائية وبدء العلاج المناسب. تحدث بهدوء ولا تجادل الشخص أو تسخر منه، وركّز على شعوره بالأمان.", "Early medical assessment is important to rule out physical or medication causes and begin appropriate care. Speak calmly, do not ridicule or argue, and focus on helping the person feel safe."),
+      WARN("ارتباك مفاجئ، حمى، إصابة رأس، تسمم محتمل، أو أوامر صوتية بإيذاء النفس/الآخرين أو خطر مباشر: اطلب الطوارئ.", "Sudden confusion, fever, head injury, possible poisoning, voices commanding harm, or immediate danger require emergency care.")
+    ],
+    sources: ["NIMH", "NHS"]
+  },
+  {
+    id: "eating-disorders",
+    cat: "prevention", icon: "fa-utensils", min: 7,
+    title: { ar: "اضطرابات الأكل وصورة الجسم", en: "Eating Disorders and Body Image" },
+    summary: { ar: "علامات اضطرابات الأكل ومخاطرها الصحية وكيفية دعم الشخص.", en: "Warning signs of eating disorders, health risks and supportive ways to help." },
+    body: [
+      UL(["انشغال شديد بالوزن أو شكل الجسم أو السعرات.","تقييد الطعام أو نوبات أكل مع فقدان السيطرة.","التقيؤ المتعمد أو استخدام الملينات أو التمارين القهرية.","تجنب الوجبات أو الأكل سرًا أو تغير الوزن بسرعة.","دوخة أو إغماء أو ضعف أو اضطراب الدورة."], ["Intense preoccupation with weight, body shape or calories.","Restricting food or episodes of loss-of-control eating.","Self-induced vomiting, laxative misuse or compulsive exercise.","Skipping meals, eating secretly or rapid weight changes.","Dizziness, fainting, weakness or menstrual changes."]),
+      P("اضطرابات الأكل حالات صحية جدية ويمكن علاجها. تجنب التعليقات عن الوزن أو اللوم، وشجع تقييمًا طبيًا ونفسيًا مبكرًا.", "Eating disorders are serious health conditions and are treatable. Avoid comments about weight or blame, and encourage early medical and psychological assessment."),
+      WARN("الإغماء أو ألم الصدر أو الجفاف الشديد أو القيء الدموي أو الارتباك يستدعي الطوارئ.", "Fainting, chest pain, severe dehydration, vomiting blood or confusion require emergency care.")
+    ],
+    sources: ["NIMH", "NHS"]
+  },
+  {
+    id: "mental-health-meds-general",
+    cat: "prevention", icon: "fa-prescription-bottle", min: 7,
+    title: { ar: "قواعد السلامة عند استخدام الأدوية النفسية", en: "Medication Safety for Mental Health Medicines" },
+    summary: { ar: "قواعد مهمة للجرعات والمتابعة والتداخلات والتوقف الآمن.", en: "Key rules for dosing, monitoring, interactions and safe discontinuation." },
+    body: [
+      UL(["تناول الدواء كما وصفه الطبيب فقط، ولا تشارك دواءك مع أي شخص.","لا تضاعف الجرعة عند نسيانها؛ راجع النشرة أو اسأل الصيدلي لأن التعليمات تختلف.","لا توقف مضاد الاكتئاب أو مضاد الذهان أو مثبت المزاج أو البنزوديازيبين فجأة دون خطة طبية.","أخبر الطبيب بكل الأدوية والمكملات والأعشاب، وبالحمل أو الرضاعة إن انطبق.","تجنب الكحول والمخدرات، واسأل عن القيادة والنعاس والتداخلات.","احتفظ باسم الدواء والجرعة ووقت الاستخدام، واذهب للمتابعة والتحاليل المطلوبة.","أبلغ الطبيب عن أي تغير جديد في المزاج أو النوم أو السلوك أو أفكار إيذاء النفس."], ["Take medicines only as prescribed and never share them.","Do not double a missed dose; check the leaflet or ask a pharmacist because instructions differ.","Do not abruptly stop antidepressants, antipsychotics, mood stabilisers or benzodiazepines without a clinical plan.","Tell your clinician about all medicines, supplements, herbs, pregnancy or breastfeeding where relevant.","Avoid alcohol and recreational drugs; ask about driving, sedation and interactions.","Keep a record of medicine names, doses and timing, and attend recommended reviews and tests.","Report new changes in mood, sleep, behaviour or thoughts of self-harm."]),
+      WARN("اشتباه جرعة زائدة أو صعوبة تنفس أو فقدان وعي أو تشنج أو حساسية شديدة: اتصل بالإسعاف 123 في مصر فورًا.", "Suspected overdose, breathing difficulty, unconsciousness, seizure or severe allergic reaction: call Egypt ambulance 123 immediately.")
+    ],
+    sources: ["NHS", "MedlinePlus", "NIMH"]
+  },
+
   {
     id: "wound-care",
     cat: "homecare",
@@ -636,6 +868,71 @@ window.ARTICLES = [
 
 /* ---------- Common diseases guide ---------- */
 window.DISEASES = [
+
+  {
+    id: "anxiety-disorder", icon: "fa-brain",
+    name: { ar: "اضطرابات القلق", en: "Anxiety Disorders" },
+    overview: { ar: "مجموعة حالات قد تتضمن خوفًا أو قلقًا مفرطًا ومستمرًا يؤثر في الحياة اليومية. القلق الطبيعي لا يعني بالضرورة وجود اضطراب.", en: "A group of conditions involving excessive or persistent fear or worry that interferes with daily life. Everyday anxiety does not automatically mean a disorder." },
+    symptoms: { ar: ["قلق يصعب التحكم فيه","تململ وتوتر عضلي","خفقان أو تعرّق أو رجفة","اضطراب النوم والتركيز","تجنب مواقف بسبب الخوف"], en: ["Hard-to-control worry","Restlessness and muscle tension","Palpitations, sweating or trembling","Sleep and concentration problems","Avoiding situations due to fear"] },
+    risk: { ar: ["ضغوط أو تجارب صعبة","تاريخ عائلي أو عوامل بيولوجية","بعض الحالات الصحية أو الأدوية"], en: ["Stressful or difficult experiences","Family history or biological factors","Some health conditions or medicines"] },
+    prevention: { ar: ["نوم منتظم ونشاط بدني","تقليل الكافيين والمنبهات","تعلم مهارات الاسترخاء","طلب دعم نفسي مبكر"], en: ["Regular sleep and physical activity","Reduce caffeine and stimulants","Learn relaxation skills","Seek early psychological support"] },
+    seek: { ar: ["إذا استمر القلق أو عطّل الحياة، اطلب تقييمًا متخصصًا.","نوبة أولى مع ألم صدر أو إغماء أو ضيق نفس شديد تحتاج تقييمًا عاجلًا.","خطر إيذاء النفس حالة طارئة."], en: ["Seek professional assessment if anxiety persists or disrupts life.","A first episode with chest pain, fainting or severe breathlessness needs urgent assessment.","Risk of self-harm is an emergency."] }
+  },
+  {
+    id: "depression", icon: "fa-cloud-rain",
+    name: { ar: "الاكتئاب", en: "Depression" },
+    overview: { ar: "حالة صحية تؤثر في المزاج والتفكير والطاقة والقدرة على أداء الأنشطة، ويمكن علاجها. ليست ضعفًا في الشخصية.", en: "A health condition affecting mood, thinking, energy and daily functioning. It is treatable and is not a character weakness." },
+    symptoms: { ar: ["حزن أو فراغ مستمر","فقدان الاهتمام والمتعة","تعب واضطراب النوم أو الشهية","الشعور بالذنب أو اليأس","ضعف التركيز","أفكار الموت أو إيذاء النفس"], en: ["Persistent sadness or emptiness","Loss of interest or pleasure","Fatigue and sleep or appetite changes","Guilt or hopelessness","Poor concentration","Thoughts of death or self-harm"] },
+    risk: { ar: ["تاريخ شخصي أو عائلي","ضغوط أو فقد أو صدمات","بعض الأمراض المزمنة أو الأدوية","العزلة وقلة الدعم"], en: ["Personal or family history","Stress, loss or trauma","Some chronic illnesses or medicines","Isolation and limited support"] },
+    prevention: { ar: ["التواصل الاجتماعي والدعم","روتين نوم ونشاط منتظم","طلب المساعدة عند بداية الأعراض","تجنب الكحول والمواد المخدرة"], en: ["Social connection and support","Regular sleep and activity routine","Seek help when symptoms begin","Avoid alcohol and recreational substances"] },
+    seek: { ar: ["أعراض مستمرة أسبوعين أو أكثر أو تؤثر في الحياة: راجع مختصًا.","أفكار أو خطة لإيذاء النفس: لا تبقَ وحدك واطلب الطوارئ فورًا."], en: ["Symptoms lasting two weeks or more or affecting daily life: consult a professional.","Thoughts or a plan to self-harm: do not stay alone and seek emergency help immediately."] }
+  },
+  {
+    id: "bipolar-disorder", icon: "fa-wave-square",
+    name: { ar: "اضطراب ثنائي القطب", en: "Bipolar Disorder" },
+    overview: { ar: "اضطراب مزاجي يتضمن نوبات واضحة من تغير المزاج والطاقة والنشاط، وقد تشمل الهوس أو الهوس الخفيف والاكتئاب.", en: "A mood disorder involving distinct episodes of changes in mood, energy and activity, including mania or hypomania and depression." },
+    symptoms: { ar: ["قلة الحاجة للنوم مع طاقة مرتفعة","أفكار متسارعة وكلام سريع","اندفاع أو مخاطرة غير معتادة","نوبات اكتئاب وفقدان المتعة","تغير واضح في الأداء اليومي"], en: ["Reduced need for sleep with high energy","Racing thoughts and rapid speech","Unusual impulsivity or risk-taking","Depressive episodes and loss of pleasure","Marked changes in daily functioning"] },
+    risk: { ar: ["تاريخ عائلي","عوامل بيولوجية","الضغوط وقلة النوم قد تؤثر في النوبات"], en: ["Family history","Biological factors","Stress and sleep disruption may affect episodes"] },
+    prevention: { ar: ["الالتزام بخطة الطبيب","تنظيم النوم وتجنب السهر","تسجيل المزاج والطاقة","عدم إيقاف العلاج ذاتيًا"], en: ["Follow the clinician's treatment plan","Keep a regular sleep schedule","Track mood and energy","Never stop treatment independently"] },
+    seek: { ar: ["نشاط شديد مع قلة نوم وسلوك خطر أو ذهان: تقييم عاجل.","أفكار إيذاء النفس أو العجز عن الحفاظ على السلامة: طوارئ."], en: ["Severe high activity with little sleep, risky behaviour or psychosis: urgent assessment.","Self-harm thoughts or inability to stay safe: emergency care."] }
+  },
+  {
+    id: "ptsd", icon: "fa-shield-heart",
+    name: { ar: "اضطراب ما بعد الصدمة", en: "Post-Traumatic Stress Disorder (PTSD)" },
+    overview: { ar: "قد يظهر بعد التعرض لحدث صادم، ويؤثر في الذاكرة والمشاعر والنوم والإحساس بالأمان. ليس كل من يمر بصدمة يصاب به.", en: "May develop after a traumatic event and affect memories, emotions, sleep and sense of safety. Not everyone exposed to trauma develops PTSD." },
+    symptoms: { ar: ["كوابيس أو ذكريات اقتحامية","تجنب ما يذكّر بالحدث","فرط اليقظة والفزع","اضطراب النوم أو الانفصال العاطفي"], en: ["Nightmares or intrusive memories","Avoiding reminders of the event","Hypervigilance and being easily startled","Sleep problems or emotional detachment"] },
+    risk: { ar: ["شدة أو تكرار الصدمة","غياب الدعم بعد الحدث","تاريخ سابق لصعوبات نفسية"], en: ["Severity or repeated trauma","Limited support after the event","Previous mental health difficulties"] },
+    prevention: { ar: ["الدعم الآمن دون ضغط","طلب مساعدة متخصصة عند استمرار الأعراض","الحفاظ على الروتين والتواصل"], en: ["Safe support without pressure","Seek specialist help if symptoms persist","Maintain routines and connection"] },
+    seek: { ar: ["أعراض مستمرة أو معطلة للحياة: تقييم نفسي.","خطر إيذاء النفس أو الآخرين: طوارئ."], en: ["Persistent or disabling symptoms: mental-health assessment.","Risk of harm to self or others: emergency care."] }
+  },
+  {
+    id: "ocd", icon: "fa-arrows-rotate",
+    name: { ar: "الوسواس القهري", en: "Obsessive-Compulsive Disorder (OCD)" },
+    overview: { ar: "يتضمن وساوس متكررة غير مرغوبة وأفعالًا قهرية أو طقوسًا ذهنية لتخفيف الضيق، وقد تستهلك وقتًا وتعطل الحياة.", en: "Involves unwanted recurring obsessions and compulsions or mental rituals used to reduce distress, which can be time-consuming and disruptive." },
+    symptoms: { ar: ["أفكار اقتحامية متكررة","غسل أو فحص أو عد متكرر","ضيق عند مقاومة الطقوس","تأثير في الدراسة أو العمل والعلاقات"], en: ["Recurring intrusive thoughts","Repeated washing, checking or counting","Distress when resisting rituals","Impact on work, study or relationships"] },
+    risk: { ar: ["عوامل وراثية وبيولوجية","ضغوط قد تزيد الأعراض","قد يبدأ في مراحل عمرية مختلفة"], en: ["Genetic and biological factors","Stress may worsen symptoms","Can begin at different ages"] },
+    prevention: { ar: ["طلب تقييم متخصص","العلاج المعرفي السلوكي المتخصص","الدعم دون لوم أو سخرية"], en: ["Seek specialist assessment","Specialist cognitive behavioural therapy","Support without blame or ridicule"] },
+    seek: { ar: ["إذا استهلكت الأعراض وقتًا كبيرًا أو عطلت الحياة، اطلب المساعدة."], en: ["Seek help if symptoms take substantial time or disrupt daily life."] }
+  },
+  {
+    id: "psychosis", icon: "fa-eye",
+    name: { ar: "الذهان", en: "Psychosis" },
+    overview: { ar: "مجموعة أعراض قد تؤثر في إدراك الواقع، مثل الهلوسة أو الأوهام أو التفكير والكلام المشوش. توجد أسباب نفسية وطبية ودوائية متعددة.", en: "A group of symptoms affecting perception of reality, such as hallucinations, delusions or disorganised thinking and speech. Psychiatric, medical and medication-related causes are possible." },
+    symptoms: { ar: ["سماع أو رؤية أشياء لا يدركها الآخرون","اعتقادات غير معتادة وثابتة","كلام أو تفكير مشوش","انسحاب أو تراجع واضح في الأداء"], en: ["Hearing or seeing things others do not","Unusual fixed beliefs","Disorganised speech or thinking","Withdrawal or marked decline in functioning"] },
+    risk: { ar: ["حالات نفسية معينة","بعض الأمراض أو الأدوية","مواد مخدرة أو حرمان شديد من النوم"], en: ["Certain mental-health conditions","Some illnesses or medicines","Substances or severe sleep deprivation"] },
+    prevention: { ar: ["التقييم المبكر","تجنب المواد المخدرة","الالتزام بالعلاج والمتابعة"], en: ["Early assessment","Avoid recreational substances","Follow treatment and monitoring"] },
+    seek: { ar: ["ظهور مفاجئ أو ارتباك مع حمى أو إصابة رأس: طوارئ.","أفكار أو أوامر بإيذاء النفس أو الآخرين: اطلب مساعدة عاجلة."], en: ["Sudden onset or confusion with fever or head injury: emergency care.","Thoughts or commands to harm self or others: seek urgent help."] }
+  },
+  {
+    id: "eating-disorder", icon: "fa-utensils",
+    name: { ar: "اضطرابات الأكل", en: "Eating Disorders" },
+    overview: { ar: "حالات صحية خطيرة تتضمن اضطرابًا في سلوك الأكل أو صورة الجسم، ويمكن أن تؤثر في القلب والهضم والتغذية والصحة النفسية.", en: "Serious health conditions involving disturbed eating behaviours or body image that can affect the heart, digestion, nutrition and mental health." },
+    symptoms: { ar: ["تقييد الطعام أو الخوف الشديد من زيادة الوزن","نوبات أكل مع فقدان السيطرة","التقيؤ المتعمد أو إساءة استخدام الملينات","دوخة أو إغماء أو تغير سريع في الوزن"], en: ["Food restriction or intense fear of weight gain","Binge eating with loss of control","Self-induced vomiting or laxative misuse","Dizziness, fainting or rapid weight change"] },
+    risk: { ar: ["عوامل نفسية وبيولوجية واجتماعية","التنمر والضغط المرتبط بصورة الجسم"], en: ["Psychological, biological and social factors","Bullying and body-image pressure"] },
+    prevention: { ar: ["لغة داعمة غير مرتبطة بالوزن","تقييم مبكر من فريق متخصص","تجنب الحميات القاسية غير الموصوفة"], en: ["Supportive language not focused on weight","Early assessment by a specialist team","Avoid extreme unsupervised diets"] },
+    seek: { ar: ["إغماء أو ألم صدر أو جفاف شديد أو قيء دموي: طوارئ.","أي سلوك أكل مؤذٍ أو اضطراب مستمر يستحق تقييمًا طبيًا."], en: ["Fainting, chest pain, severe dehydration or vomiting blood: emergency care.","Any harmful eating behaviour or persistent disturbance deserves medical assessment."] }
+  },
+
   {
     id: "diabetes",
     icon: "fa-droplet",
