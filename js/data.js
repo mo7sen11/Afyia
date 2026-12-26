@@ -1446,6 +1446,38 @@ window.DISEASES = [
 
 /* ---------- First-aid guide ---------- */
 window.FIRSTAID = [
+
+  {
+    id: "panic-attack-support",
+    icon: "fa-heart-pulse",
+    urgent: false,
+    title: { ar: "الإسعاف النفسي الأولي عند نوبة هلع", en: "Psychological First Aid During a Panic Attack" },
+    when: { ar: "خوف شديد مفاجئ مع خفقان أو رجفة أو تعرّق أو إحساس بالاختناق. لا تفترض أنها نوبة هلع إذا كانت أول مرة أو توجد أعراض طبية خطيرة.", en: "Sudden intense fear with palpitations, trembling, sweating or a choking sensation. Do not assume it is panic if this is a first episode or serious medical symptoms are present." },
+    steps: {
+      ar: ["تأكد من أمان المكان وابقَ مع الشخص إذا كان ذلك آمنًا.","تحدث بهدوء وعرّف نفسك، واسأله كيف يمكنك مساعدته.","انقله إلى مكان هادئ مع تقليل الزحام والضوضاء.","شجعه على تنفس لطيف وبطيء دون إجباره أو استخدام كيس ورقي.","استخدم التأريض: اطلب منه تسمية أشياء يراها ويلمسها ويسمعها حوله.","لا تقلل من خوفه ولا تجادله؛ أخبره أن الموجة قد تهدأ وأنك ستبقى معه.","شجعه على تقييم طبي إذا تكررت النوبات أو أثرت في حياته."],
+      en: ["Check that the setting is safe and stay with the person if it is safe to do so.","Speak calmly, introduce yourself and ask how you can help.","Move to a quieter place and reduce crowding and noise.","Encourage gentle, slow breathing without forcing it; never use a paper bag.","Try grounding: ask them to name things they can see, touch and hear.","Do not dismiss or argue with their fear; reassure them that the wave may settle and you will stay with them.","Encourage medical assessment if episodes recur or affect daily life."]
+    },
+    dont: {
+      ar: ["لا تستخدم كيسًا ورقيًا للتنفس.","لا تجبر الشخص على التنفس العميق أو لمسِه دون إذنه.","لا تفترض أن ألم الصدر أو ضيق النفس الشديد سببه القلق."],
+      en: ["Do not use a paper bag for breathing.","Do not force deep breathing or touch the person without consent.","Do not assume chest pain or severe breathlessness is caused by anxiety."]
+    }
+  },
+  {
+    id: "mental-health-crisis",
+    icon: "fa-hand-holding-heart",
+    urgent: true,
+    title: { ar: "التعامل الأولي مع أزمة نفسية أو خطر إيذاء النفس", en: "First Response to a Mental Health Crisis or Self-Harm Risk" },
+    when: { ar: "شخص يعبّر عن نية أو خطة لإيذاء نفسه أو غيره، أو يبدو غير قادر على الحفاظ على سلامته، أو يعاني ارتباكًا شديدًا أو هياجًا خطيرًا.", en: "A person expresses intent or a plan to harm themselves or someone else, cannot stay safe, or has severe confusion or dangerous agitation." },
+    steps: {
+      ar: ["إذا كان هناك خطر مباشر، اتصل بالإسعاف 123 في مصر أو توجّه للطوارئ فورًا.","ابقَ مع الشخص ولا تتركه وحده إذا كان ذلك آمنًا لك وله.","استمع دون حكم، وتحدث بهدوء وبأسئلة مباشرة وواضحة عن سلامته.","أبعد الأدوية أو الأدوات أو الأشياء الخطرة إذا أمكن ذلك دون تعريض أحد للخطر.","اطلب مساعدة شخص موثوق من الأسرة أو الأصدقاء، وشارك المعلومات الضرورية مع فريق الطوارئ.","إذا رفض المساعدة وكان الخطر وشيكًا، اتصل بالطوارئ بدل محاولة التعامل مع الموقف وحدك."],
+      en: ["If there is immediate danger, call Egypt ambulance 123 or go to an emergency department now.","Stay with the person and do not leave them alone if it is safe for both of you.","Listen without judgement and speak calmly; ask clear, direct questions about their safety.","Move medicines, tools or other dangerous items away if this can be done without putting anyone at risk.","Involve a trusted family member or friend and share essential information with emergency responders.","If they refuse help and danger is imminent, contact emergency services rather than managing the crisis alone."]
+    },
+    dont: {
+      ar: ["لا تعد الشخص بالسرية إذا كان معرضًا لخطر مباشر.","لا تلُمه أو تتحداه أو تقلل من معاناته.","لا تحاول تقييده أو مواجهته جسديًا؛ حافظ على مسافة آمنة واطلب المساعدة.","لا تؤخر طلب الطوارئ انتظارًا لرد الموقع أو الشات."],
+      en: ["Do not promise secrecy when someone is in immediate danger.","Do not blame, challenge or minimise their distress.","Do not restrain or physically confront them; keep a safe distance and get help.","Do not delay emergency care while waiting for a website or chat reply."]
+    }
+  },
+
   {
     id: "cpr",
     icon: "fa-heart-circle-bolt",
