@@ -1,7 +1,7 @@
 /* Afiya Assistant — frontend chat widget. The AI key is NEVER stored here. */
 (function () {
   "use strict";
-  const API_URL = "https://afiya-chat-api.afyia.workers.dev/chat";
+  const API_URL = "https://afiya-chat-api.afiya-nursing.workers.dev/chat";
   const HISTORY_KEY = "afiya_chat_history_v1", MAX_HISTORY = 12, App = window.App;
   if (!App) return;
   const copy = {
@@ -81,7 +81,7 @@
       const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history,language:lang()})});
       const data=await response.json().catch(()=>({}));
       if (!response.ok) { const err = new Error(data.error || "Request failed"); err.status = response.status; throw err; }
-      const answer=typeof data.answer==="string"?data.answer:t("error"), sources=Array.isArray(data.sources)?data.sources:[];
+      const answer=typeof data.reply==="string"?data.reply:t("error"), sources=Array.isArray(data.sources)?data.sources:[];
       history.push({role:"assistant",content:answer,sources}); history=history.slice(-MAX_HISTORY); save(); addMessage("assistant",answer,sources);
     } catch(error) { const message=error.status===429?t("limit"):(error.status===503?t("config"):(error.message==="Failed to fetch"?t("config"):t("error"))); addMessage("assistant",message); console.error("Afiya Assistant:",error); }
     finally { const p=document.getElementById("afiya-chat-pending"); if(p)p.remove(); send.disabled=false; input.focus(); }
