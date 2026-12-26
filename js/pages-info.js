@@ -67,9 +67,6 @@
               <a class="btn btn-primary" href="#/library">${ico("fa-book-medical")} ${t("hero_cta1")}</a>
               <a class="btn btn-ghost" href="#/tracker">${ico("fa-chart-line")} ${t("hero_cta2")}</a>
             </div>
-            <ul class="hero-points">
-              <li>${ico("fa-circle-check")} ${t("hp1")}</li><li>${ico("fa-circle-check")} ${t("hp2")}</li><li>${ico("fa-circle-check")} ${t("hp3")}</li>
-            </ul>
           </div>
           <div class="hero-vis reveal" aria-hidden="true">
             <div class="vis-card">
