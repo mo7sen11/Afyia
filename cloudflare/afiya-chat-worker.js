@@ -44,9 +44,10 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const allowedOrigin = (env.ALLOWED_ORIGIN || "").trim().replace(/\/$/, "");
     if (!allowedOrigin) return json({ error: "Chat service origin is not configured." }, 503);
-    if (origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
+    if (origin && origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
 
     if (request.method === "OPTIONS") {
+      if (!origin) return json({ error: "Origin not allowed." }, 403);
       return new Response(null, {
         status: 204,
         headers: {
@@ -64,6 +65,7 @@ export default {
       return json({ ok: true, provider: "groq", model: MODEL, configured: Boolean(env.GROQ_API_KEY) }, 200, allowedOrigin);
     }
     if (url.pathname !== "/chat" || request.method !== "POST") return json({ error: "Not found." }, 404, allowedOrigin);
+    if (origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
     if (!env.GROQ_API_KEY) return json({ error: "Chat service is not configured." }, 503, allowedOrigin);
     if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) {
       return json({ error: "Content-Type must be application/json." }, 415, allowedOrigin);
